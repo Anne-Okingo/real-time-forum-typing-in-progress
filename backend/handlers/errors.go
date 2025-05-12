@@ -71,3 +71,82 @@ func ServerErrorHandler(w http.ResponseWriter, r *http.Request) {
 
 	fmt.Fprint(w, html)
 }
+
+func BadRequestHandler(w http.ResponseWriter, r *http.Request) {
+	w.WriteHeader(http.StatusBadRequest)
+	w.Header().Set("Content-Type", "text/html")
+
+	html := `
+    <!DOCTYPE html>
+    <html>
+    <head>
+        <title>400 - Bad Request</title>
+        <link rel="stylesheet" href="static/css/error.css">
+    </head>
+    <body>
+         <header class="card">
+            <div class="header-content">
+                <div class="logo">
+                    <a href="/">
+                        <h1>Forum</h1>
+                    </a>
+                </div>
+                <div class="header-actions">
+                <div class="user-menu">
+                    <button class="btn" id="logout-btn">Logout</button>
+                </div>
+            </div>
+        </div>
+        </header>
+        <div class="container">
+            <h1 class="error-code">400</h1>
+            <p class="message">This request doesn't Exist</p>
+            <a href="/" class="home-button">Reinitialize Request</a>
+        </div>
+        <script type="module" src="/static/js/error.js"></script>
+    </body>
+    </html>
+    `
+
+	fmt.Fprint(w, html)
+}
+
+func WrongMethodHandler(w http.ResponseWriter, r *http.Request) {
+	w.WriteHeader(http.StatusMethodNotAllowed)
+	w.Header().Set("Content-Type", "text/html")
+
+	html := `
+    <!DOCTYPE html>
+    <html>
+    <head>
+        <title>404 - Wrong Method</title>
+        <link rel="stylesheet" href="static/css/error.css">
+    </head>
+    <body>
+        <header class="card">
+            <div class="header-content">
+                <div class="logo">
+                    <a href="/">
+                        <h1>Forum</h1>
+                    </a>
+                </div>
+                <div class="header-actions">
+                <div class="user-menu">
+                    <button class="btn" id="logout-btn">Logout</button>
+                </div>
+            </div>
+        </div>
+        </header>
+        <div class="container">
+            <h1 class="error-code">405</h1>
+            <p class="message">This Mathod Is Not Allowed</p>
+            <p class="message">Try Another one</p>
+            <a href="/" class="home-button">Try Different Approach</a>
+        </div>
+        <script type="module" src="/static/js/error.js"></script>
+    </body>
+    </html>
+    `
+
+	fmt.Fprint(w, html)
+}
