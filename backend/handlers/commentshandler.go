@@ -1,4 +1,13 @@
-// --- Part of the original code ---
+package handlers
+
+import (
+	"encoding/json"
+	"net/http"
+
+	"real-time-forum/backend/models"
+	"real-time-forum/backend/utils"
+)
+
 type Comment struct {
 	ContentID string `json:"content_id"`
 	Comment   string `json:"comment"`
@@ -55,4 +64,25 @@ func (h *Handler) HandleComments(w http.ResponseWriter, r *http.Request) {
 	response.ContentID = comment.ContentID
 	w.Header().Set("Content-Type", "application/json")
 	json.NewEncoder(w).Encode(response)
+
+	message := Message{
+		Type:     "comment",
+		SenderID: user_id,
+		Post:     response,
+	}
+	for userid, conn := range users {
+		if userid != user_id {
+			conn.WriteJSON(message)
+		}
+	}
+}
+
+// SendJSONError sends a JSON error response
+func SendJSONError(w http.ResponseWriter, status int, message string) {
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(status)
+	json.NewEncoder(w).Encode(ErrorResponse{
+		Status:  "error",
+		Message: message,
+	})
 }
