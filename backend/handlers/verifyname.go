@@ -5,7 +5,7 @@ import (
 	"net/http"
 )
 
-type ConfirmNameRequest struct {
+type VerifyNameRequest struct {
 	Username string `json:"username"`
 	Email    string `json:"email"`
 }
@@ -13,7 +13,7 @@ type ConfirmNameRequest struct {
 func (h *Handler) VerifyName(w http.ResponseWriter, r *http.Request) {
 	w.Header().Set("Content-Type", "application/json")
 
-	var data ConfirmNameRequest
+	var data VerifyNameRequest
 
 	err := json.NewDecoder(r.Body).Decode(&data)
 	if err != nil {
