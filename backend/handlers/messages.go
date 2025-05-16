@@ -167,13 +167,13 @@ func (h *Handler) FetchMessages(w http.ResponseWriter, r *http.Request) {
 	var data Twousers
 	err := json.NewDecoder(r.Body).Decode(&data)
 	if err != nil {
-		ServerErrorHandler(w,r)
+		ServerErrorHandler(w, r)
 		return
 	}
 
 	messages, err := h.Users.GetAllMessages(data.User1, data.User2)
 	if err != nil {
-		ServerErrorHandler(w,r)
+		ServerErrorHandler(w, r)
 		return
 	}
 
