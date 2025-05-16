@@ -3,7 +3,6 @@ package handlers
 import (
 	"encoding/json"
 	"net/http"
-	"log"
 )
 
 type PostDetailsResponse struct {
@@ -51,7 +50,6 @@ func (h *Handler) HandlePostDetails(w http.ResponseWriter, r *http.Request) {
 
 	// Check if post exists
 	if post == nil {
-		log.Println("error post is nil")
 		NotFoundHandler(w, r)
 		return
 	}

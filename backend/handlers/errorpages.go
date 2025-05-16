@@ -13,7 +13,7 @@ func NotFoundHandler(w http.ResponseWriter, r *http.Request) {
     <!DOCTYPE html>
     <html>
     <head>
-        <title>404 - Page Not Founded</title>
+        <title>404 - Page Not Found</title>
         <link rel="stylesheet" href="static/css/error.css">
     </head>
     <body>
