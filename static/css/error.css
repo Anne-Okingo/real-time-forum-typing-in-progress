@@ -1,0 +1,393 @@
+/* CYBERPUNK GENERAL RESET */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* CYBERPUNK BODY STYLING */
+body {
+  background-color: #0a0a12; /* Dark cyberpunk background */
+  color: #e0e0ff; /* Neon text color */
+  font-family: 'Rajdhani', 'Arial Narrow', Arial, sans-serif;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  text-align: center;
+  position: relative;
+  overflow-x: hidden;
+}
+
+/* CYBERPUNK SCANLINE EFFECT */
+body::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(
+      rgba(0, 170, 255, 0.1) 1px,
+      transparent 1px
+  );
+  background-size: 100% 2px;
+  animation: scan 8s linear infinite;
+  pointer-events: none;
+  z-index: 1000;
+  opacity: 0.15;
+}
+
+/* CYBERPUNK CONTAINER STYLING */
+.container {
+  background-color: rgba(20, 20, 40, 0.8); /* Semi-transparent panel */
+  padding: 3rem;
+  border-radius: 12px;
+  box-shadow: 0 0 30px rgba(0, 100, 255, 0.3);
+  border: 1px solid var(--neon-blue);
+  backdrop-filter: blur(5px);
+  position: relative;
+  z-index: 1;
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.container::after {
+  content: '';
+  position: absolute;
+  top: -2px;
+  left: -2px;
+  right: -2px;
+  bottom: -2px;
+  border-radius: 14px;
+  background: linear-gradient(45deg, 
+      var(--neon-blue), 
+      var(--neon-pink), 
+      var(--neon-purple));
+  z-index: -1;
+  opacity: 0.7;
+  animation: borderGlow 4s linear infinite;
+}
+
+/* CYBERPUNK ERROR CODE STYLING */
+.error-code {
+  font-size: 8rem;
+  color: var(--neon-blue);
+  margin-bottom: 1rem;
+  text-shadow: 0 0 15px var(--neon-blue);
+  font-family: 'Orbitron', sans-serif;
+  letter-spacing: 5px;
+  position: relative;
+  animation: pulse 2s infinite alternate;
+}
+
+/* CYBERPUNK MESSAGE STYLING */
+.message {
+  font-size: 1.8rem;
+  margin-bottom: 3rem;
+  color: #a0a0ff;
+  line-height: 1.6;
+  position: relative;
+}
+
+.message::after {
+  content: '';
+  position: absolute;
+  bottom: -1rem;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100px;
+  height: 3px;
+  background: linear-gradient(90deg, 
+      transparent, 
+      var(--neon-blue), 
+      transparent);
+  box-shadow: 0 0 10px var(--neon-blue);
+}
+
+/* CYBERPUNK HOME BUTTON STYLING */
+.home-button {
+  display: inline-block;
+  padding: 1rem 2rem;
+  background: linear-gradient(135deg, 
+      var(--neon-blue), 
+      var(--neon-purple));
+  color: #0a0a12;
+  text-decoration: none;
+  border-radius: 8px;
+  font-size: 1.2rem;
+  font-weight: bold;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  transition: all 0.3s ease;
+  box-shadow: 0 0 15px var(--neon-blue);
+  position: relative;
+  overflow: hidden;
+  border: none;
+  cursor: pointer;
+  z-index: 1;
+}
+
+.home-button::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, 
+      transparent, 
+      rgba(255, 255, 255, 0.2), 
+      transparent);
+  transition: 0.5s;
+  z-index: -1;
+}
+
+.home-button:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 0 30px var(--neon-blue);
+}
+
+.home-button:hover::before {
+  left: 100%;
+}
+
+.home-button:active {
+  transform: translateY(-2px);
+}
+
+/* CYBERPUNK HEADER STYLES */
+.card {
+  background: #050508;
+  padding: 0.5rem;
+  box-shadow: 0 2px 15px rgba(0, 100, 255, 0.3);
+  border-bottom: 1px solid var(--neon-blue);
+  position: relative;
+  z-index: 100;
+}
+
+.header-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 1rem;
+}
+
+.logo a {
+  text-decoration: none;
+}
+
+.logo h1 {
+  color: var(--neon-blue);
+  font-family: 'Orbitron', sans-serif;
+  font-size: 2.5rem;
+  text-shadow: 0 0 10px var(--neon-blue), 
+               0 0 20px var(--neon-blue);
+  letter-spacing: 3px;
+  transition: all 0.3s ease;
+}
+
+.logo h1:hover {
+  color: #7af;
+  text-shadow: 0 0 15px #7af, 
+               0 0 30px #7af;
+}
+
+.user-menu {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.username {
+  color: var(--neon-pink);
+  font-weight: bold;
+  text-shadow: 0 0 5px var(--neon-pink);
+  letter-spacing: 1px;
+}
+
+/* CYBERPUNK BUTTONS */
+.btn {
+  padding: 12px 24px;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+  font-size: 14px;
+  transition: all 0.3s ease;
+  color: white;
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(135deg, 
+      var(--neon-purple), 
+      var(--neon-blue));
+  box-shadow: 0 0 10px var(--neon-purple);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.btn::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, 
+      transparent, 
+      rgba(255, 255, 255, 0.2), 
+      transparent);
+  transition: 0.5s;
+}
+
+.btn:hover::before {
+  left: 100%;
+}
+
+.btn:hover {
+  box-shadow: 0 0 20px var(--neon-blue);
+  transform: translateY(-3px);
+}
+
+.post {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.post:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 20px rgba(0, 100, 255, 0.3);
+  cursor: pointer;
+}
+
+#create-post-btn {
+  background: linear-gradient(135deg, 
+      var(--neon-blue), 
+      #00ffaa);
+}
+
+.submit-btn,
+.cancel-btn {
+  background: linear-gradient(135deg, 
+      var(--neon-blue), 
+      var(--neon-purple));
+}
+
+.submit-btn:hover,
+.cancel-btn:hover {
+  background: linear-gradient(135deg, 
+      #0088ff, 
+      #a000ff);
+}
+
+#create-post-btn:hover {
+  background: linear-gradient(135deg, 
+      #00aaff, 
+      #00ff88);
+}
+
+#logout-btn {
+  background: linear-gradient(135deg, 
+      #ff3366, 
+      #ff0066);
+}
+
+#logout-btn:hover {
+  background: linear-gradient(135deg, 
+      #ff0066, 
+      #cc0055);
+}
+
+/* CYBERPUNK ANIMATIONS */
+@keyframes scan {
+  0% {
+      transform: translateY(-100%);
+  }
+  100% {
+      transform: translateY(100%);
+  }
+}
+
+@keyframes borderGlow {
+  0% {
+      opacity: 0.3;
+  }
+  50% {
+      opacity: 0.7;
+  }
+  100% {
+      opacity: 0.3;
+  }
+}
+
+@keyframes pulse {
+  0% {
+      text-shadow: 0 0 10px var(--neon-blue);
+      transform: scale(1);
+  }
+  100% {
+      text-shadow: 0 0 30px var(--neon-blue);
+      transform: scale(1.05);
+  }
+}
+
+/* CYBERPUNK VARIABLES */
+:root {
+  --neon-blue: #0af;
+  --neon-pink: #f0f;
+  --neon-purple: #90f;
+  --dark-bg: #0a0a12;
+  --darker-bg: #050508;
+  --panel-bg: rgba(20, 20, 40, 0.8);
+  --panel-border: 1px solid rgba(100, 100, 255, 0.2);
+}
+
+/* RESPONSIVE ADJUSTMENTS */
+@media (max-width: 768px) {
+  .error-code {
+      font-size: 5rem;
+  }
+  
+  .message {
+      font-size: 1.3rem;
+  }
+  
+  .home-button {
+      padding: 0.8rem 1.5rem;
+      font-size: 1rem;
+  }
+  
+  .logo h1 {
+      font-size: 1.8rem;
+  }
+  
+  .btn {
+      padding: 10px 15px;
+      font-size: 12px;
+  }
+}
+
+@media (max-width: 480px) {
+  .container {
+      padding: 2rem 1rem;
+  }
+  
+  .error-code {
+      font-size: 4rem;
+  }
+  
+  .message {
+      font-size: 1.1rem;
+      margin-bottom: 2rem;
+  }
+  
+  .header-content {
+      flex-direction: column;
+      gap: 1rem;
+      padding: 1rem 0;
+  }
+  
+  .user-menu {
+      width: 100%;
+      justify-content: center;
+  }
+}
