@@ -51,3 +51,17 @@ const PASSWORD_REGEX = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@
     timeoutId = setTimeout(() => func.apply(this, args), delay);
   };
 }
+
+ /**
+  * Shows validation error message
+  * @param {string} elementId - ID of the error message element
+  * @param {string} message - Error message to display
+  */
+ function showValidationError(elementId, message) {
+  const errorElement = document.getElementById(elementId);
+  if (errorElement) {
+    errorElement.textContent = message;
+    errorElement.style.fontSize = "12px";
+    errorElement.style.display = "block";
+  }
+}
