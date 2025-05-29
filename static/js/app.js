@@ -37,3 +37,17 @@ const PASSWORD_REGEX = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@
       );
     }
   }
+
+   /**
+  * Debounce function to limit API calls and validation frequency
+  * @param {Function} func - Function to debounce
+  * @param {number} delay - Delay in milliseconds
+  * @returns {Function} Debounced function
+  */
+ function debounce(func, delay = DEBOUNCE_DELAY) {
+  let timeoutId;
+  return function (...args) {
+    clearTimeout(timeoutId);
+    timeoutId = setTimeout(() => func.apply(this, args), delay);
+  };
+}
