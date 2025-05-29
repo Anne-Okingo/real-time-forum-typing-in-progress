@@ -9,3 +9,31 @@ const MAX_AGE = 130;
 // Password validation regex pattern
 const PASSWORD_REGEX = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{8,}$/;
 
+ /* VALIDATION STATE MANAGEMENT
+  Manage validation states for signup form fields*/
+ 
+  class ValidationState {
+    constructor() {
+      this.isUsernameValid = false;
+      this.isEmailValid = false;
+      this.isFirstNameValid = false;
+      this.isSecondNameValid = false;
+      this.isPasswordValid = false;
+      this.isrightAge = false;
+    }
+  
+    /**
+     * Checks if all validations are passing
+     * @returns {boolean} True if all fields are valid
+     */
+    areAllValid() {
+      return (
+        this.isUsernameValid &&
+        this.isEmailValid &&
+        this.isrightAge &&
+        this.isFirstNameValid &&
+        this.isSecondNameValid &&
+        this.isPasswordValid
+      );
+    }
+  }
