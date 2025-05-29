@@ -76,3 +76,25 @@ function hideValidationError(elementId) {
     errorElement.style.display = "none";
   }
 }
+
+ /**
+  * Makes API call to check if username/email already exists
+  * @param {Object} payload - Data to send in request body
+  * @returns {Promise<Object>} API response data
+  */
+ async function checkAvailability(payload) {
+  const response = await fetch("/check-username", {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify(payload),
+    credentials: "include",
+  });
+
+  if (!response.ok) {
+    throw new Error(`HTTP error! Status: ${response.status}`);
+  }
+
+  return await response.json();
+}
