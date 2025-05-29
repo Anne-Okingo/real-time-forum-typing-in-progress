@@ -65,3 +65,14 @@ const PASSWORD_REGEX = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@
     errorElement.style.display = "block";
   }
 }
+
+/**
+  * Hides validation error message
+  * @param {string} elementId - ID of the error message element
+  */
+function hideValidationError(elementId) {
+  const errorElement = document.getElementById(elementId);
+  if (errorElement) {
+    errorElement.style.display = "none";
+  }
+}
