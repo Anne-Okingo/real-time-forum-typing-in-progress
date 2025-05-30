@@ -98,3 +98,36 @@ function hideValidationError(elementId) {
 
   return await response.json();
 }
+
+
+
+ // VALIDATION FUNCTIONS
+ 
+ /**
+  * @param {HTMLElement} passwordInput - Password input element
+  * @param {ValidationState} validationState - Validation state manager
+  * @param {Function} checkAllValidations - Function to check all validations
+  * @returns {Function} Password validation function
+  */
+ function createPasswordValidator(passwordInput, validationState, checkAllValidations) {
+  return function validatePassword() {
+    console.log("Checking password");
+    const passwordValue = passwordInput.value.trim();
+    
+    const isValid = passwordValue.length >= MIN_PASSWORD_LENGTH && 
+                   PASSWORD_REGEX.test(passwordValue);
+
+    if (isValid) {
+      hideValidationError("passwordcheck");
+      validationState.isPasswordValid = true;
+    } else {
+      showValidationError(
+        "passwordcheck", 
+        "Password must be at least 8 characters long and contain at least one uppercase letter, one lowercase letter, one number, and one special character."
+      );
+      validationState.isPasswordValid = false;
+    }
+    
+    checkAllValidations();
+  };
+}
