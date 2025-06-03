@@ -131,3 +131,27 @@ function hideValidationError(elementId) {
     checkAllValidations();
   };
 }
+
+ /**
+  * Creates age validation function
+  * @param {HTMLElement} ageInput - Age input element
+  * @param {ValidationState} validationState - Validation state manager
+  * @returns {Function} Age validation function
+  */
+ function createAgeValidator(ageInput, validationState) {
+   return function validateAge() {
+     const ageValue = parseInt(ageInput.value);
+     const isValid = !isNaN(ageValue) && ageValue >= MIN_AGE && ageValue <= MAX_AGE;
+ 
+     if (isValid) {
+       hideValidationError("agecheck");
+       validationState.isrightAge = true;
+     } else {
+       showValidationError(
+         "agecheck", 
+         "To access this website, you must be at least 18 years old"
+       );
+       validationState.isrightAge = false;
+     }
+   };
+ }
