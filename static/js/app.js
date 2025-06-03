@@ -181,3 +181,44 @@ function hideValidationError(elementId) {
     };
   }
   
+
+   /**
+    * @param {HTMLElement} usernameInput - Username input element
+    * @param {ValidationState} validationState - Validation state manager
+    * @param {Function} checkAllValidations - Function to check all validations
+    * @returns {Function} Username validation function
+    */
+   function createUsernameValidator(usernameInput, validationState, checkAllValidations) {
+     return async function confirmName() {
+       const username = usernameInput.value.trim().toLowerCase();
+   
+       try {
+         // First check basic username format validation
+         const formatValidation = validateUsername(username);
+         if (formatValidation !== null) {
+           showValidationError("nameavailable", formatValidation);
+           validationState.isUsernameValid = false;
+           checkAllValidations();
+           return;
+         }
+   
+         // Then check availability with server
+         const data = await checkAvailability({ username });
+         console.log(data, username, 1);
+   
+         if (data.success) {
+           console.log(data.success);
+           hideValidationError("nameavailable");
+           validationState.isUsernameValid = true;
+         } else {
+           showValidationError("nameavailable", "Username already exists");
+           validationState.isUsernameValid = false;
+         }
+       } catch (error) {
+         console.error("Failed to fetch:", error);
+         validationState.isUsernameValid = false;
+       }
+       
+       checkAllValidations();
+     };
+   }
