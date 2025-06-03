@@ -155,3 +155,29 @@ function hideValidationError(elementId) {
      }
    };
  }
+
+  /**
+   * @param {HTMLElement} nameInput - Name input element
+   * @param {string} errorElementId - ID of error display element
+   * @param {string} validationProperty - Property name in validation state
+   * @param {ValidationState} validationState - Validation state manager
+   * @param {Function} checkAllValidations - Function to check all validations
+   * @returns {Function} Name validation function
+   */
+  function createNameValidator(nameInput, errorElementId, validationProperty, validationState, checkAllValidations) {
+    return function validateName() {
+      const nameValue = nameInput.value.trim();
+      const validationResult = validateUsername(nameValue);
+  
+      if (validationResult === null) {
+        hideValidationError(errorElementId);
+        validationState[validationProperty] = true;
+      } else {
+        showValidationError(errorElementId, validationResult);
+        validationState[validationProperty] = false;
+      }
+      
+      checkAllValidations();
+    };
+  }
+  
