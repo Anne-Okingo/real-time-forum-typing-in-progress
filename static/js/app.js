@@ -217,8 +217,64 @@ function hideValidationError(elementId) {
        } catch (error) {
          console.error("Failed to fetch:", error);
          validationState.isUsernameValid = false;
-       }
-       
+       }   
        checkAllValidations();
      };
    }
+
+    /**
+    
+     * @param {HTMLElement} emailInput - Email input element
+     * @param {ValidationState} validationState - Validation state manager
+     * @param {Function} checkAllValidations - Function to check all validations
+     * @returns {Function} Email validation function
+     */
+    function createEmailValidator(emailInput, validationState, checkAllValidations) {
+      return async function confirmEmail() {
+        const email = emailInput.value.trim();
+        
+        // Debug logging to see what's happening
+        console.log("=== EMAIL VALIDATION DEBUG ===");
+        console.log("Raw email input:", emailInput.value);
+        console.log("Trimmed email:", email);
+        console.log("validateEmail() result:", validateEmail(email));
+        console.log("Email length:", email.length);
+        
+        try {
+          // Check server availability first (matches original logic)
+          const data = await checkAvailability({ email });
+          console.log("Server response:", data);
+    
+          // Check basic email format validation
+          if (validateEmail(email)) {
+            console.log("Email format is valid");
+            hideValidationError("emailavailable");
+            validationState.isEmailValid = true;
+          } else {
+            console.log("Email format is invalid");
+            showValidationError("emailavailable", "Enter a valid email");
+            validationState.isEmailValid = false;
+          }
+    
+          // Server response has final say (just like original code)
+          if (data.success) {
+            console.log("Server says email is available");
+            hideValidationError("emailavailable");
+            validationState.isEmailValid = true;
+          } else {
+            console.log("Server says email already exists");
+            showValidationError("emailavailable", "Email already exists!");
+            validationState.isEmailValid = false;
+          }
+          
+          console.log("Final validation state:", validationState.isEmailValid);
+          console.log("=== END EMAIL VALIDATION ===");
+        } catch (error) {
+          console.error("Failed to fetch:", error);
+          validationState.isEmailValid = false;
+        }
+        
+        checkAllValidations();
+      };
+    }
+    
