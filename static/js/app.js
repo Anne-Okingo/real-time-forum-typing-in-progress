@@ -223,7 +223,6 @@ function hideValidationError(elementId) {
    }
 
     /**
-    
      * @param {HTMLElement} emailInput - Email input element
      * @param {ValidationState} validationState - Validation state manager
      * @param {Function} checkAllValidations - Function to check all validations
@@ -277,4 +276,61 @@ function hideValidationError(elementId) {
         checkAllValidations();
       };
     }
+
+     /**
+      * Initializes and displays the signup form with validation
+      */
+     export function signup() {
+       // Render signup template and update UI
+       render(signupTemplate);
+       document.querySelector(".button-1").style.cssText = "display: none";
+       document.querySelector(".button-2").style.cssText = "display: block";
+     
+       // Get form elements
+       const formElements = {
+         username: document.getElementById("signup-username"),
+         email: document.getElementById("signup-email"),
+         firstName: document.getElementById("first-name"),
+         lastName: document.getElementById("second-name"),
+         password: document.getElementById("signup-password"),
+         age: document.getElementById("age"),
+         signupButton: document.getElementById("signup-form-button")
+       };
+     
+       // Initialize validation state
+       const validationState = new ValidationState();
+     
+       /**
+        * Checks all validations and enables/disables signup button accordingly
+        */
+       function checkAllValidations() {
+         if (formElements.signupButton) {
+           formElements.signupButton.disabled = !validationState.areAllValid();
+         }
+       }
+     
+       // Create validation functions
+       const validators = {
+         username: createUsernameValidator(formElements.username, validationState, checkAllValidations),
+         email: createEmailValidator(formElements.email, validationState, checkAllValidations),
+         firstName: createNameValidator(formElements.firstName, "firstcheck", "isFirstNameValid", validationState, checkAllValidations),
+         lastName: createNameValidator(formElements.lastName, "secondcheck", "isSecondNameValid", validationState, checkAllValidations),
+         password: createPasswordValidator(formElements.password, validationState, checkAllValidations),
+         age: createAgeValidator(formElements.age, validationState)
+       };
+     
+       // Attach debounced event listeners to form inputs
+       formElements.username.addEventListener("input", debounce(validators.username));
+       formElements.email.addEventListener("input", debounce(validators.email));
+       formElements.firstName.addEventListener("input", debounce(validators.firstName));
+       formElements.lastName.addEventListener("input", debounce(validators.lastName));
+       formElements.password.addEventListener("input", debounce(validators.password));
+       formElements.age.addEventListener("input", debounce(validators.age));
+     
+       // Setup signup button
+       if (formElements.signupButton) {
+         formElements.signupButton.addEventListener("click", SignupAPi);
+         formElements.signupButton.disabled = true; // Initially disable the button
+       }
+     }
     
