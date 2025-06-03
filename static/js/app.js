@@ -333,4 +333,55 @@ function hideValidationError(elementId) {
          formElements.signupButton.disabled = true; // Initially disable the button
        }
      }
+
+      /**
+       * Initializes and displays the login form
+       */
+      export function login() {
+        // Render login template and update UI
+        render(loginTemplate);
+        document.querySelector(".button-2").style.cssText = "display: none";
+        document.querySelector(".button-1").style.cssText = "display: block";
+      
+        // Setup login button
+        const loginButton = document.getElementById("login-form-button");
+        if (loginButton) {
+          loginButton.addEventListener("click", LoginApi);
+        }
+      }
+      
+      /**
+       * Initialize the application when DOM is fully loaded
+       */
+      document.addEventListener("DOMContentLoaded", async () => {
+        // Setup signup button event listener
+        const signupButton = document.getElementById("signup-button");
+        if (signupButton) {
+          signupButton.addEventListener("click", signup);
+        }
+      
+        // Setup login button event listener
+        const loginButton = document.getElementById("login-button");
+        if (loginButton) {
+          loginButton.addEventListener("click", login);
+        }
+      
+        // Setup logout button event listener
+        const logoutButton = document.getElementById("logout-btn");
+        if (logoutButton) {
+          logoutButton.addEventListener("click", logouterr);
+          return; // Exit early if user is logged in and logout button exists
+        }
+      
+        // Check if user is already logged in
+        const userData = getUserData();
+        if (userData) {
+          console.log(userData);
+          Homepage(); // Show homepage for logged-in users
+        } else {
+          login(); // Show login form for new users
+        }
+      });
+     
+      
     
