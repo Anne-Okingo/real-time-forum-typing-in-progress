@@ -168,3 +168,12 @@ export async function Homepage() {
     logoutBtn.addEventListener("click", logout);
   }
 }
+
+//handle logout functionality with handling errors
+export function logouterror() {
+  try {
+    logout();
+  } catch (error) {
+    console.error('Logout failed:', error);
+  }
+}
