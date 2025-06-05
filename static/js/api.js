@@ -1,5 +1,15 @@
 import { API_ENDPOINTS } from "./apiendpoints.js";
 import { login } from "./app.js";
+import { headerTemplate, leftBar, startchat } from "./uitemplates.js";
+import {
+  Categories,
+  getUserData,
+  Users,
+} from "./states.js";
+import { displayCreate } from "./posts/createpost.js";
+import { displayPosts } from "./posts/posts.js";
+let UserData;
+
 
 async function FetchFromAPI(url, data){
   try {
@@ -112,5 +122,49 @@ export async function SignupAPi(event) {
     }
   } catch (error) {
     console.error("signup failed:", error);
+  }
+}
+
+
+// Async function to initialize and render the homepage
+export async function Homepage() {
+
+  // Remove authentication UI elements if present clear login/signup forms after authentication
+  const authdiv = document.getElementById("authentication");
+  if (authdiv) {
+    authdiv.remove(); 
+  }
+
+  // Initialize required data and connections eg post categories from API,user's data from storage/session
+  await fetchCategories();
+  UserData = getUserData();
+  // Establish WebSocket connection for real-time updates
+  await startSocket();
+  await fetchUsers(UserData.userID);
+
+  // Update header with user-specific information render header with username
+  const header = document.querySelector("header.card");
+  if (header) {
+    const username = UserData.username;
+    header.innerHTML = headerTemplate(username);
+  }
+
+  // Build main page structure
+  const content = document.getElementById("body");
+  content.innerHTML += leftBar(Categories); 
+  content.innerHTML += `<div class="main-content" id="main"></div>`; 
+  await displayPosts(); 
+  content.innerHTML += rightBar(Users, UserData.username); 
+  content.style.display = "grid"; 
+
+  // Set up event listeners for interactive elements
+  const create = document.getElementById("create-post-btn");
+  if (create) {
+    create.addEventListener("click", displayCreate); 
+  }
+  
+  const logoutBtn = document.getElementById("logout-btn");
+  if (logoutBtn) {
+    logoutBtn.addEventListener("click", logout);
   }
 }
