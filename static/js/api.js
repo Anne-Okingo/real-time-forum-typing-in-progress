@@ -704,3 +704,13 @@ function formatTimestamp(timestamp) {
 
   return `${formattedDate} at ${formattedTime}`;
 }
+
+// Helper function to escape HTML content
+function escapeChars(unsafe) {
+  return unsafe
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#039;");
+}
