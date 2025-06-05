@@ -665,3 +665,42 @@ async function displayMessages(page) {
     chatMessages.scrollTop = chatMessages.scrollHeight;
   }
 }
+
+function formatTimestamp(timestamp) {
+  const date = new Date(timestamp);
+  const now = new Date();
+  const diffInMinutes = Math.floor((now - date) / (1000 * 60));
+  const diffInDays = Math.floor((now - date) / (1000 * 60 * 60 * 24));
+
+  // Format time as "09:40 AM"
+  const formattedTime = date.toLocaleTimeString("en-US", {
+    hour: "2-digit",
+    minute: "2-digit",
+    hour12: true,
+  });
+
+  // If message is from today
+  if (diffInDays === 0) {
+    if (diffInMinutes < 60) {
+      // Show "X minutes ago" for messages less than an hour old
+      return diffInMinutes <= 1 ? "just now" : `${diffInMinutes} minutes ago`;
+    }
+    return `today at ${formattedTime}`;
+  }
+
+  // If message is from yesterday
+  if (diffInDays === 1) {
+    return `yesterday at ${formattedTime}`;
+  }
+
+  // For older messages, show full date
+  const formattedDate = date
+    .toLocaleDateString("en-GB", {
+      day: "2-digit",
+      month: "2-digit",
+      year: "numeric",
+    })
+    .replace(/\//g, "-");
+
+  return `${formattedDate} at ${formattedTime}`;
+}
