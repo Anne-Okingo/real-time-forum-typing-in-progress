@@ -16,7 +16,7 @@ import { updateInteractionToAllUsers } from "./posts/likes.js";
 import { updateCommentCount } from "./posts/comments.js";
 
 let Sender = [];
-let Reciver = [];
+let Reciever = [];
 let Socket;
 let UserData;
 
@@ -162,7 +162,7 @@ async function startSocket() {
     
     // Handle typing indicator messages
     if (data.istyping === true) {
-      if (data.senderId === Reciver[1]) {
+      if (data.senderId === Reciever[1]) {
         displaytyping();  
       }
       typingonlist(data.senderId); 
@@ -170,8 +170,8 @@ async function startSocket() {
     // Handle regular chat messages  
     } else if (data.senderId && !data.type) {
     
-      if (data.senderId === Reciver[1]) {
-        addMessage(Reciver[0], data.message); 
+      if (data.senderId === Reciever[1]) {
+        addMessage(Reciever[0], data.message); 
       }
       newusers();  
       showNotification(
@@ -427,3 +427,63 @@ function ChangeOnlineStatus(id, online) {
     }
   }
 }
+
+// Initializes a chat interface with another user
+
+window.Chat = async function (username, id) {
+  console.log(`Starting chat with ${username}`);
+  
+  const mainSection = document.getElementById("main");
+  mainSection.innerHTML = startchat(username); 
+  
+  let page = 1; 
+  let isLoading = false; 
+  
+  // Store recipient info globally [username, id]
+  Reciever = [username, id];
+  
+
+  await fetchMessages(); 
+  await displayMessages(page); 
+
+  // Set up infinite scroll for message history
+  const chatMessages = document.getElementById("chat-messages");
+  if (chatMessages) {
+    chatMessages.addEventListener("scroll", async () => {
+
+      if (chatMessages.scrollTop === 0 && !isLoading) {
+        isLoading = true; 
+        page++; 
+        await displayMessages(page); 
+        isLoading = false; 
+      }
+    });
+  }
+
+  // Set up message sending functionality
+  const sendBtn = document.getElementById("send-btn");
+  if (sendBtn) {
+    sendBtn.addEventListener("click", sendMessage);
+  }
+  
+  document.addEventListener("keydown", function (event) {
+    if (event.key === "Enter" && !event.shiftKey) {
+      event.preventDefault(); 
+      sendMessage(); 
+    }
+  });
+
+  // Set up typing indicator
+  const chatInput = document.getElementById("chat-textarea");
+  if (chatInput) {
+    chatInput.addEventListener("input", sendTyping); 
+  }
+
+  // Set up chat close button
+  const closechat = document.getElementById("closechat");
+  if (closechat) {
+    closechat.addEventListener("click", async () => {
+      await displayPosts();
+    });
+  }
+};
