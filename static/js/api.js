@@ -2,11 +2,12 @@
 
 import { API_ENDPOINTS } from "./apiendpoints.js";
 import { login } from "./app.js";
-import { headerTemplate, leftBar} from "./uitemplates.js";
+import { headerTemplate, leftBar, startchat } from "./uitemplates.js";
 import {
   Categories,
   getUserData,
   Users,
+  Messages,
   Posts,
   setNewPostsAvailable,
 } from "./states.js";
@@ -16,9 +17,10 @@ import { updateInteractionToAllUsers } from "./posts/likes.js";
 import { updateCommentCount } from "./posts/comments.js";
 
 let Sender = [];
-let Reciever = [];
+let Reciver = [];
 let Socket;
 let UserData;
+const typingTimers = {};
 
 
 async function FetchFromAPI(url, data){
@@ -665,6 +667,33 @@ async function displayMessages(page) {
     chatMessages.scrollTop = chatMessages.scrollHeight;
   }
 }
+
+
+function showNotification(senderName, message, id) {
+  // Play notification sound
+  const audio = new Audio("static/sounds/notification.mp3");
+  audio.play();
+
+  // Create the notification element
+  const notification = document.createElement("div");
+  notification.className = "notification";
+  notification.textContent = message;
+
+  // Add a click event listener to the notification
+  notification.addEventListener("click", () => {
+    Chat(senderName, id); // Call the Chat function with the sender's name and ID
+    notification.remove(); // Remove the notification after clicking
+  });
+
+  // Append the notification to the body
+  document.body.appendChild(notification);
+
+  // Remove the notification after 5 seconds
+  setTimeout(() => {
+    notification.remove();
+  }, 5000);
+}
+
 
 function formatTimestamp(timestamp) {
   const date = new Date(timestamp);
