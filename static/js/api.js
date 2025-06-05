@@ -17,7 +17,7 @@ import { updateInteractionToAllUsers } from "./posts/likes.js";
 import { updateCommentCount } from "./posts/comments.js";
 
 let Sender = [];
-let Reciver = [];
+let Reciever = [];
 let Socket;
 let UserData;
 const typingTimers = {};
@@ -587,7 +587,7 @@ function sendMessage() {
     const data = {
       senderId: Sender[1],
       sendername: Sender[0],
-      receiverId: Reciver[1],
+      receiverId: Reciever[1],
       message: message,
     };
     Socket.send(JSON.stringify(data));
@@ -608,7 +608,7 @@ async function fetchMessages() {
       headers: {
         "Content-Type": "application/json",
       },
-      body: JSON.stringify({ senderId: Sender[1], receiverId: Reciver[1] }),
+      body: JSON.stringify({ senderId: Sender[1], receiverId: Reciever[1] }),
     });
     if (response.status === 401) {
       localStorage.removeItem("userData");
