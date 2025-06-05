@@ -2,7 +2,6 @@ package middleware
 
 import (
 	"context"
-	"encoding/json"
 	"net/http"
 	"strings"
 	"time"
@@ -14,16 +13,6 @@ import (
 type ErrorResponse struct {
 	Status  string `json:"status"`
 	Message string `json:"message"`
-}
-
-// SendJSONError sends a JSON error response
-func SendJSONError(w http.ResponseWriter, status int, message string) {
-	w.Header().Set("Content-Type", "application/json")
-	w.WriteHeader(status)
-	json.NewEncoder(w).Encode(ErrorResponse{
-		Status:  "error",
-		Message: message,
-	})
 }
 
 // AuthMiddleware checks for authentication before proceeding
