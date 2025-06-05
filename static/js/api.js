@@ -1,13 +1,14 @@
 
 
 import { API_ENDPOINTS } from "./apiendpoints.js";
-import { login} from "./app.js";
+import { login } from "./app.js";
 import { headerTemplate, leftBar} from "./uitemplates.js";
 import {
   Categories,
   getUserData,
   Users,
   Posts,
+  setNewPostsAvailable,
 } from "./states.js";
 import { displayCreate } from "./posts/createpost.js";
 import { displayPosts } from "./posts/posts.js";
@@ -18,6 +19,7 @@ let Sender = [];
 let Reciver = [];
 let Socket;
 let UserData;
+
 
 async function FetchFromAPI(url, data){
   try {
@@ -184,7 +186,7 @@ async function startSocket() {
         showNotification(data.name, `${data.name} is online`, data.userId);
         newusers();  // Refresh user list
       }
-      changestatus(data.userId, data.online);  
+      ChangeOnlineStatus(data.userId, data.online);  
     
     // Handle new post notifications
     } else if (data.type === "new_post") {
@@ -359,4 +361,31 @@ function showNewPostsNotification() {
   const notification = document.getElementById("new-posts-notification");
   notification.style.display = "flex";
   setNewPostsAvailable(true);
+}
+
+// Updates the visual status indicator for a user in the UI
+function ChangeOnlineStatus(id, online) {
+
+  const list = document.getElementById(id);
+  
+  // Only proceed if the element exists
+  if (list) {
+    // Update text color based on online status
+    if (online) {
+      list.style.color = "rgb(0, 255, 0)";
+    } else {
+      list.style.color = "rgb(255, 255, 255)"; 
+    }
+
+    // Find the online status indicator element (if it exists)
+    const indicator = list.querySelector(".online-indicator");
+    if (indicator) {
+    
+      if (online) {
+        indicator.classList.remove("offline"); 
+      } else {
+        indicator.classList.add("offline"); 
+      }
+    }
+  }
 }
