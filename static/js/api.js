@@ -384,6 +384,43 @@ const reorder = (users, username) => `
     </ul>
 `;
 
+ //a template function that generates HTML for a right sidebar displaying a list of users with their online status and chat functionality.
+const rightBar = (users, username) => `
+  <div class="sidebar-right" id="userlist">
+    <h3>All Users</h3>
+    <ul id="users">
+      ${users
+        .map((user) => {
+          // Only create a list item if the user's name is not the same as the current username
+          if (user.name !== username) {
+            // Determine the color based on the user's online status
+            const statusColor = user.online
+              ? "rgb(0, 255, 0)"
+              : "rgb(255, 255, 255)";
+            return `
+              <li>
+                <a href="#" class="chat-link" id="${
+                  user.id
+                }" style="color: ${statusColor};" onclick="Chat('${
+              user.name
+            }','${user.id}')">
+              <div class="profile-container">
+                 <img src="static/images/default-avatar.png" alt="author avatar" class="avatar">
+                 <div class="online-indicator ${
+                   user.online ? "" : "offline"
+                 }"></div>
+              </div>
+                  <span id="user-${user.id}" class="user">${user.name}</span>
+                </a>
+              </li>
+              <hr>`;
+          }
+          return ""; // Skip this user
+        })
+        .join("")}
+    </ul>
+  </div>
+`;
 
 async function newusers() {
   await fetchUsers(UserData.userID);  
