@@ -539,3 +539,129 @@ window.Chat = async function (username, id) {
     });
   }
 };
+
+function sendMessage() {
+  const messageInput = document.getElementById("chat-textarea");
+  const message = messageInput.value;
+
+  if (message && message.trim().length > 0) {
+    const data = {
+      senderId: Sender[1],
+      sendername: Sender[0],
+      receiverId: Reciver[1],
+      message: message,
+    };
+    Socket.send(JSON.stringify(data));
+    addMessage(Sender[0], message); // Display the message locally
+    messageInput.value = ""; // Clear input field
+  }
+
+  newusers();
+}
+
+
+
+async function fetchMessages() {
+  try {
+    const response = await fetch(API_ENDPOINTS.messages, {
+      method: "POST",
+      credentials: "include",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({ senderId: Sender[1], receiverId: Reciver[1] }),
+    });
+    if (response.status === 401) {
+      localStorage.removeItem("userData");
+      localStorage.clear();
+      window.location.href = "/";
+      return;
+    }
+    if (response.ok) {
+      let responseData = await response.json();
+
+      Messages.length = 0; // Clear the array
+      Messages.push(...responseData);
+      console.log(Messages);
+    } else {
+      throw new Error(`HTTP error! status: ${response.status}`);
+    }
+  } catch (error) {
+    console.error("Error fetching messages", error);
+  }
+}
+
+function addMessage(sender, message, time, single = true) {
+  const chatMessages = document.getElementById("chat-messages");
+  if (!chatMessages) return;
+
+  const isCurrentUser = sender === UserData.username;
+
+  // Create a wrapper for alignment
+  const wrapperDiv = document.createElement("div");
+  wrapperDiv.classList.add(
+    "message-wrapper",
+    isCurrentUser ? "sent-wrapper" : "received-wrapper"
+  );
+
+  const messageDiv = document.createElement("div");
+  messageDiv.classList.add("message", isCurrentUser ? "sent" : "received");
+
+  if (time === undefined) {
+    time = new Date().getTime();
+  }
+
+  // Add message content
+  messageDiv.innerHTML = `
+    <div class="message-info">
+      <span class="sender">${escapeChars(sender)}</span>
+      <span class="time">${formatTimestamp(time)}</span>
+    </div>
+    <div class="content">${escapeChars(message)}</div>
+  `;
+
+  // Append message inside its wrapper
+  wrapperDiv.appendChild(messageDiv);
+
+  // Append the message to the chat
+  if (single) {
+    chatMessages.appendChild(wrapperDiv);
+  } else {
+    chatMessages.prepend(wrapperDiv);
+  }
+
+  // Ensure smooth scrolling to the latest message
+  chatMessages.scrollTop = chatMessages.scrollHeight;
+}
+
+async function displayMessages(page) {
+  const chatMessages = document.getElementById("chat-messages");
+  if (!chatMessages) return;
+
+  // Store the current scroll height
+  const scrollHeightBefore = chatMessages.scrollHeight;
+  const start = (page - 1) * 10;
+  const end = page * 10;
+  console.log(`Page: ${page}, Start: ${start}, End: ${end}`);
+  const messages = Messages.slice(start, end);
+  console.log(messages);
+
+  // Add messages to the chat
+  messages.map((message) =>
+    addMessage(
+      message.sender_username,
+      message.message,
+      message.timestamp,
+      false
+    )
+  );
+
+  // Restore the scroll position to maintain the user's view
+  if (page > 1) {
+    const scrollHeightAfter = chatMessages.scrollHeight;
+    chatMessages.scrollTop = scrollHeightAfter - scrollHeightBefore;
+  } else {
+    // Scroll to the bottom if it's the first page
+    chatMessages.scrollTop = chatMessages.scrollHeight;
+  }
+}
