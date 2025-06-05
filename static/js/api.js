@@ -393,6 +393,56 @@ async function newusers() {
   user.innerHTML = reorder(Users, UserData.username);
 }
 
+function sendTyping() {
+  const data = {
+    senderId: Sender[1],
+    sendername: Sender[0],
+    receiverId: Reciver[1],
+    istyping: true,
+  };
+  Socket.send(JSON.stringify(data));
+}
+
+function displaytyping() {
+  // Show the typing indicator in the chat container
+  const animation = document.querySelector(".typing-animation");
+  const chatMessages = document.getElementById("chat-messages");
+
+  if (animation) {
+    animation.classList.add("active");
+    chatMessages.scrollTop = chatMessages.scrollHeight;
+    if (typingTimers["typing"]) {
+      clearTimeout(typingTimers["typing"]);
+    }
+    typingTimers["typing"] = setTimeout(() => {
+      animation.classList.remove("active");
+    }, 1000);
+  }
+}
+
+function typingonlist(userId) {
+  console.log("receive typing");
+  const list = document.getElementById(`user-${userId}`);
+
+  if (list) {
+    list.style.color = "rgb(49, 238, 11)";
+    if (!list.innerHTML.includes("(Typing ...)")) {
+      list.innerHTML += " (Typing ...)";
+    }
+
+    // Clear the previous timeout if typing continues
+    if (typingTimers[userId]) {
+      clearTimeout(typingTimers[userId]);
+    }
+
+    // Set a timeout to remove the indicator after inactivity
+    typingTimers[userId] = setTimeout(() => {
+      list.style.color = "rgb(49, 238, 11)"; // Reset to default color
+      list.innerHTML = list.innerHTML.replace(" (Typing ...)", "");
+      delete typingTimers[userId];
+    }, 1000);
+  }
+}
 
 
 function showNewPostsNotification() {
@@ -427,6 +477,8 @@ function ChangeOnlineStatus(id, online) {
     }
   }
 }
+
+
 
 // Initializes a chat interface with another user
 
