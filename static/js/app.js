@@ -1,7 +1,7 @@
 
  import { render } from "./uifunctions.js";
  import { signupTemplate, loginTemplate } from "./uitemplates.js";
- import { Homepage, LoginApi, logouterr, SignupAPi } from "./api.js";
+ import { Homepage, FetchLoginApi, logouterror, SignupAPi } from "./api.js";
  import { validateEmail, validateUsername } from "./checkers.js";
  import { getUserData } from "./states.js";
  
@@ -352,7 +352,7 @@ function hideValidationError(elementId) {
         // Setup login button
         const loginButton = document.getElementById("login-form-button");
         if (loginButton) {
-          loginButton.addEventListener("click", LoginApi);
+          loginButton.addEventListener("click", FetchLoginApi);
         }
       }
       
@@ -375,7 +375,7 @@ function hideValidationError(elementId) {
         // Setup logout button event listener
         const logoutButton = document.getElementById("logout-btn");
         if (logoutButton) {
-          logoutButton.addEventListener("click", logouterr);
+          logoutButton.addEventListener("click", logouterror);
           return; // Exit early if user is logged in and logout button exists
         }
       
