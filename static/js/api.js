@@ -1,4 +1,5 @@
 import { API_ENDPOINTS } from "./apiendpoints.js";
+import { login } from "./app.js";
 
 async function FetchFromAPI(url, data){
   try {
@@ -70,5 +71,46 @@ export async function FetchLoginApi(event) {
     const errorMessage = document.getElementById("logincheck");
     errorMessage.textContent = "Invalid credentials";
     errorMessage.style.display = "block";
+  }
+}
+
+
+// Async function to handle user signup
+export async function SignupAPi(event) {
+  // Prevent default form submission behavior to handle it asynchronously
+  if (event) event.preventDefault();
+
+  const password = document.getElementById("signup-password").value;
+  const confirmPassword = document.getElementById("confirm-password").value;
+
+  // Client-side validation: Check if passwords match
+  if (password !== confirmPassword) {
+    alert("passwords do not match");
+    return;
+  }
+
+  // Create user data object from form inputs
+  const userData = {
+    firstName: document.getElementById("first-name").value, 
+    lastName: document.getElementById("second-name").value, 
+    username: document.getElementById("signup-username").value, 
+    email: document.getElementById("signup-email").value, 
+    gender: document.getElementById("gender").value,
+    age: parseInt(document.getElementById("age").value, 10), 
+    password, 
+  };
+
+  try {
+    // Send signup request to the API endpoint with user data
+    const response = await FetchFromAPI(API_ENDPOINTS.signup, userData);
+
+    // Handle API response if successful, call login function (redirect or set session)
+    if (response.success) {
+      login(); 
+    } else {
+      alert(response.message); 
+    }
+  } catch (error) {
+    console.error("signup failed:", error);
   }
 }
