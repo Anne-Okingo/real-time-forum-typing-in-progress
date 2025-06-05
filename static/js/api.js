@@ -2,7 +2,7 @@
 
 import { API_ENDPOINTS } from "./apiendpoints.js";
 import { login} from "./app.js";
-import { headerTemplate, leftBar } from "./uitemplates.js";
+import { headerTemplate, leftBar} from "./uitemplates.js";
 import {
   Categories,
   getUserData,
@@ -18,7 +18,6 @@ let Sender = [];
 let Reciver = [];
 let Socket;
 let UserData;
-
 
 async function FetchFromAPI(url, data){
   try {
@@ -317,4 +316,41 @@ export async function fetchUsers(user) {
   } catch (error) {
     console.error("Error fetching users", error);
   }
+}
+
+// asynchronous function to
+export async function fetchCategories() {
+  try {
+    const response = await fetch(API_ENDPOINTS.categories, {
+      method: "GET",
+      credentials: "include",
+    });
+    if (response.status === 401) {
+      localStorage.removeItem("userData");
+      localStorage.clear();
+      window.location.href = "/";
+      return;
+    }
+    if (response.ok) {
+      const responseData = await response.json();
+
+      Categories.length = 0; // Clear the array
+      Categories.push(...responseData.data);
+    } else {
+      throw new Error(`HTTP error! status: ${response.status}`);
+    }
+  } catch (error) {
+    console.error("Error fetching categories", error);
+  }
+}
+
+
+async function newusers() {
+  await fetchUsers(UserData.userID);  
+  
+  // Get reference to user list container in DOM
+  const user = document.getElementById("userlist");
+  
+  // Rebuild user list UI with updated data in reorder() sorts users (typically puts online users first)
+  user.innerHTML = reorder(Users, UserData.username);
 }
