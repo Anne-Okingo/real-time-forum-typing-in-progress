@@ -1,15 +1,21 @@
 import { API_ENDPOINTS } from "./apiendpoints.js";
-import { login } from "./app.js";
-import { headerTemplate, leftBar, startchat } from "./uitemplates.js";
+import { login} from "./app.js";
+import { headerTemplate, leftBar} from "./uitemplates.js";
 import {
   Categories,
   getUserData,
   Users,
+  Posts,
 } from "./states.js";
 import { displayCreate } from "./posts/createpost.js";
 import { displayPosts } from "./posts/posts.js";
-let UserData;
+import { updateInteractionToAllUsers } from "./posts/likes.js";
+import { updateCommentCount } from "./posts/comments.js";
 
+let Sender = [];
+let Reciver = [];
+let Socket;
+let UserData;
 
 async function FetchFromAPI(url, data){
   try {
@@ -125,6 +131,80 @@ export async function SignupAPi(event) {
   }
 }
 
+// Initializes and manages WebSocket connection for real-time features
+ 
+async function startSocket() {
+  // Establish WebSocket connection 
+  Socket = new WebSocket(
+    `${window.location.protocol === 'https:' ? 'wss:' : 'ws:'}${window.location.host}/ws`
+  );
+
+
+  Sender = [UserData.username, UserData.userID];
+
+  // WebSocket connection opened handler
+  Socket.onopen = () => {
+    const data = {
+      senderId: Sender[1],  
+      name: Sender[0],    
+    };
+    Socket.send(JSON.stringify(data));
+    console.log("Connected to WebSocket server");
+  };
+
+  // WebSocket message handler (processes all incoming real-time events)
+  Socket.onmessage = (event) => {
+    const data = JSON.parse(event.data);
+    
+    // Handle typing indicator messages
+    if (data.istyping === true) {
+      if (data.senderId === Reciver[1]) {
+        displaytyping();  
+      }
+      typingonlist(data.senderId); 
+    
+    // Handle regular chat messages  
+    } else if (data.senderId && !data.type) {
+    
+      if (data.senderId === Reciver[1]) {
+        addMessage(Reciver[0], data.message); 
+      }
+      newusers();  
+      showNotification(
+        data.sendername,
+        `New Message from ${data.sendername}`,
+        data.senderId
+      );
+    
+    // Handle user online status changes
+    } else if (data.userId) {
+      if (data.userId !== Sender[1] && data.online === true) {
+        showNotification(data.name, `${data.name} is online`, data.userId);
+        newusers();  // Refresh user list
+      }
+      changestatus(data.userId, data.online);  
+    
+    // Handle new post notifications
+    } else if (data.type === "new_post") {
+      if (data.senderId !== Sender[1]) {  
+        Posts.unshift(data.post);  
+        showNewPostsNotification();  
+      }
+    
+    // Handle post interactions (likes, shares)
+    } else if (data.type === "interaction") {
+      if (data.senderId !== Sender[1]) {  
+        updateInteractionToAllUsers(data); 
+      }
+    
+    // Handle new comments
+    } else if (data.type === "comment") {
+      if (data.senderId !== Sender[1]) { 
+        updateCommentCount(data.post.content_id, data.post.comments_count);
+      }
+    }
+  };
+}
 
 // Async function to initialize and render the homepage
 export async function Homepage() {
