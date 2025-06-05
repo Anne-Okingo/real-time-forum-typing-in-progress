@@ -261,7 +261,7 @@ body {
 }
 
 .logo h1::after {
-  content: 'NETWORK';
+  /* content: 'NETWORK'; */
   position: absolute;
   left: 0;
   top: 0;
