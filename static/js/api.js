@@ -354,3 +354,9 @@ async function newusers() {
   // Rebuild user list UI with updated data in reorder() sorts users (typically puts online users first)
   user.innerHTML = reorder(Users, UserData.username);
 }
+
+function showNewPostsNotification() {
+  const notification = document.getElementById("new-posts-notification");
+  notification.style.display = "flex";
+  setNewPostsAvailable(true);
+}
