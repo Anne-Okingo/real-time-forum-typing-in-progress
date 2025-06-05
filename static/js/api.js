@@ -1,6 +1,8 @@
+
+
 import { API_ENDPOINTS } from "./apiendpoints.js";
 import { login} from "./app.js";
-import { headerTemplate, leftBar} from "./uitemplates.js";
+import { headerTemplate, leftBar } from "./uitemplates.js";
 import {
   Categories,
   getUserData,
@@ -16,6 +18,7 @@ let Sender = [];
 let Reciver = [];
 let Socket;
 let UserData;
+
 
 async function FetchFromAPI(url, data){
   try {
@@ -285,5 +288,33 @@ async function logout() {
     console.error("Logout error:", error);
     localStorage.removeItem("userData");
     window.location.href = "/";
+  }
+}
+
+//async function to fetch all users
+export async function fetchUsers(user) {
+  try {
+    const response = await fetch(API_ENDPOINTS.allusers, {
+      method: "POST",
+      credentials: "include",
+      body: JSON.stringify({ username: user }),
+    });
+    if (response.status === 401) {
+      localStorage.removeItem("userData");
+      localStorage.clear();
+      window.location.href = "/";
+      return;
+    }
+
+    if (response.ok) {
+      const responseData = await response.json();
+
+      Users.length = 0; // Clear the array
+      Users.push(...responseData.data);
+    } else {
+      throw new Error(`HTTP error! status: ${response.status}`);
+    }
+  } catch (error) {
+    console.error("Error fetching users", error);
   }
 }
