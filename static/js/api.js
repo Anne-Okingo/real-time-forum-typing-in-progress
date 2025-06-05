@@ -177,3 +177,33 @@ export function logouterror() {
     console.error('Logout failed:', error);
   }
 }
+
+
+/**
+ * Asynchronously handles user logout by:
+ * 1. Sending logout request to server
+ * 2. Clearing client-side authentication data
+ * 3. Redirecting to homepage
+ */
+async function logout() {
+  try {
+    const response = await fetch(API_ENDPOINTS.logout, {
+      method: "POST", 
+      credentials: "include", 
+    });
+
+    if (response.ok || response.status === 401) {
+      // Remove user data from localStorage
+      localStorage.removeItem("userData"); 
+      localStorage.clear(); 
+      
+      window.location.href = "/";  
+    } else {
+      console.error("Logout failed with status:", response.status);
+    }
+  } catch (error) {
+    console.error("Logout error:", error);
+    localStorage.removeItem("userData");
+    window.location.href = "/";
+  }
+}
