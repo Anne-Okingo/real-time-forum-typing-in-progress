@@ -46,12 +46,12 @@ func (app *App) Routes() http.Handler {
 	mux.HandleFunc("GET /", app.Handlers.ServeIndex)
 	mux.HandleFunc("POST /api/login", app.Handlers.LoginHandler)
 	mux.HandleFunc("POST /api/signup", app.Handlers.SignupHandler)
-	mux.HandleFunc("POST /check-username", app.Handlers.ConfirmName)
+	mux.HandleFunc("POST /check-username", app.Handlers.ConfirmUserName)
 
 	// Protected routes with auth middleware
 	mux.HandleFunc("POST /api/logout", app.AuthMiddleware(app.Handlers.LogoutHandler))
 	mux.HandleFunc("GET /api/categories", app.AuthMiddleware(app.Handlers.GetCategories))
-	mux.HandleFunc("POST /api/allusers", app.AuthMiddleware(app.Handlers.GetUsers))
+	mux.HandleFunc("POST /api/allusers", app.AuthMiddleware(app.Handlers.GetUsersHandler))
 	mux.HandleFunc("POST /posts/create", app.AuthMiddleware(app.Handlers.CreatePost))
 	mux.HandleFunc("GET /api/posts", app.AuthMiddleware(app.Handlers.GetPosts))
 	mux.HandleFunc("POST /api/comments", app.AuthMiddleware(app.Handlers.HandleComments))
