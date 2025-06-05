@@ -24,7 +24,7 @@ func NotFoundHandler(w http.ResponseWriter, r *http.Request) {
             <p class="message">The tetromino you're looking for has disappeared!</p>
             <a href="/" class="home-button">Return to Game</a>
         </div>
-        <script type="module" src="/static/js/error.js"></script>
+        <script type="module" src="/static/js/logoutlistener.js"></script>
     </body>
     </html>
     `
@@ -64,7 +64,7 @@ func ServerErrorHandler(w http.ResponseWriter, r *http.Request) {
             <p class="message">Engineers dispatched.</p>
             <a href="/" class="home-button">Return to Safety</a>
         </div>
-        <script type="module" src="/static/js/error.js"></script>
+        <script type="module" src="/static/js/logoutlistener.js"></script>
     </body>
     </html>
     `
@@ -103,7 +103,7 @@ func BadRequestHandler(w http.ResponseWriter, r *http.Request) {
             <p class="message">This request doesn't Exist</p>
             <a href="/" class="home-button">Reinitialize Request</a>
         </div>
-        <script type="module" src="/static/js/error.js"></script>
+        <script type="module" src="/static/js/logoutlistener.js"></script>
     </body>
     </html>
     `
@@ -143,7 +143,7 @@ func WrongMethodHandler(w http.ResponseWriter, r *http.Request) {
             <p class="message">Try Another one</p>
             <a href="/" class="home-button">Try Different Approach</a>
         </div>
-        <script type="module" src="/static/js/error.js"></script>
+        <script type="module" src="/static/js/logoutlistener.js"></script>
     </body>
     </html>
     `
@@ -182,7 +182,7 @@ func NotAuthorized(w http.ResponseWriter, r *http.Request) {
             <p class="message">Looks like You Shouldn't be here</p>
             <a href="/" class="home-button">Probably Login First</a>
         </div>
-        <script type="module" src="/static/js/error.js"></script>
+        <script type="module" src="/static/js/logoutlistener.js"></script>
     </body>
     </html>
     `
