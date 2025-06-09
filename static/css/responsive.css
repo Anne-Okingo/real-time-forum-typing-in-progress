@@ -15,8 +15,8 @@ body {
 
 /* Cyberpunk neon variables */
 :root {
-  --neon-blue: #0af;
-  --neon-pink: #f0f;
+  --neon-blue: rgb(251, 252, 253);
+  --neon-pink: rgb(172, 173, 182);
   --neon-purple: #90f;
   --dark-bg: #0a0a12;
   --darker-bg: #050508;

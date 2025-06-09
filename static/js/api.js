@@ -708,7 +708,8 @@ async function displayMessages(page) {
 
 function showNotification(senderName, message, id) {
   // Play notification sound
-  const audio = new Audio("static/sounds/notification.mp3");
+  const audio = new Audio("static/audios/notification.mp3");
+  log.console("should play");
   audio.play();
 
   // Create the notification element

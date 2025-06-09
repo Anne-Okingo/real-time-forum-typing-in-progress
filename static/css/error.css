@@ -215,7 +215,7 @@ body::before {
   cursor: pointer;
   font-size: 14px;
   transition: all 0.3s ease;
-  color: white;
+  color: rgb(22, 22, 22);
   position: relative;
   overflow: hidden;
   background: linear-gradient(135deg, 
