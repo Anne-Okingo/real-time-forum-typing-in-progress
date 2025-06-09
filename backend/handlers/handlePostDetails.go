@@ -17,28 +17,38 @@ type ErrorResponse struct {
 	Message string `json:"message"`
 }
 
-func (h *Handler) PostDetails(w http.ResponseWriter, r *http.Request) {
-	// Check if user is logged in
+// func writeJSONError(w http.ResponseWriter, message string, statusCode int) {
+// 	w.Header().Set("Content-Type", "application/json")
+// 	w.WriteHeader(statusCode)
+// 	json.NewEncoder(w).Encode(ErrorResponse{
+// 		Success: false,
+// 		Message: message,
+// 	})
+// }
+
+func (h *Handler) HandlePostDetails(w http.ResponseWriter, r *http.Request) {
+	// Check for session cookie
 	userID, ok := r.Context().Value(UserIDKey).(string)
 	if !ok {
 		ServerErrorHandler(w, r)
 		return
 	}
 
-	// Check if user has permission to view post details
+	// Get post ID from query parameters
 	postID := r.URL.Query().Get("postID")
 	if postID == "" {
 		BadRequestHandler(w, r)
 		return
 	}
 
-	// Fetch post details
+	// Get post details
 	post, err := h.Users.GetPost(postID, userID)
 	if err != nil {
 		ServerErrorHandler(w, r)
 		return
 	}
 
+	// Check if post exists
 	if post == nil {
 		NotFoundHandler(w, r)
 		return

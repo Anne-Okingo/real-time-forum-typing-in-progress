@@ -5,24 +5,24 @@ import (
 	"net/http"
 )
 
-type VerifyNameRequest struct {
+type ConfirmNameRequest struct {
 	Username string `json:"username"`
 	Email    string `json:"email"`
 }
 
-func (h *Handler) VerifyName(w http.ResponseWriter, r *http.Request) {
+func (h *Handler) ConfirmName(w http.ResponseWriter, r *http.Request) {
 	w.Header().Set("Content-Type", "application/json")
 
-	var data VerifyNameRequest
+	var data ConfirmNameRequest
 
 	err := json.NewDecoder(r.Body).Decode(&data)
 	if err != nil {
-		BadRequestHandler(w, r)
+		BadRequestHandler(w,r)
 		return
 	}
 	exists, err := h.Users.UserExists(data.Email, data.Username)
 	if err != nil {
-		NotAuthorized(w, r)
+		NotAuthorized(w,r)
 		return
 	}
 	if exists {
