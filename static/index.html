@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FORUM</title>
+  
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="/static/css/styles.css" />
+  <link rel="stylesheet" href="/static/css/responsive.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@700&display=swap" rel="stylesheet" />
+</head>
+
+<body>
+  <!-- Hamburger Menus -->
+  <button class="hamburger-menu" id="left-hamburger" aria-label="Open left menu">☰</button>
+  <button class="hamburger-menu" id="right-hamburger" aria-label="Open right menu">☰</button>
+
+  <!-- Sidebar Overlay -->
+  <div class="sidebar-overlay"></div>
+
+  <!-- Header -->
+  <header class="card"></header>
+
+  <!-- New Posts Notification -->
+  <div id="new-posts-notification" class="new-posts-notification" style="display: none">
+    <i class="fa-solid fa-arrow-up"></i> New posts available
+  </div>
+
+  <!-- Main Content Container -->
+  <div class="container" id="body" style="display: none"></div>
+
+  <!-- Authentication Section -->
+  <div class="authentication" id="authentication">
+    <div class="box-1">
+      <div class="content-holder">
+        <h2>Hello!</h2>
+        <button class="button-1" id="signup-button">Sign up</button>
+        <button class="button-2" id="login-button">Login</button>
+      </div>
+    </div>
+    <div class="box-2"></div>
+  </div>
+
+  <!-- Scripts -->
+  <script type="module" src="/static/js/app.js"></script>
+  <script type="module" src="/static/js/sidebar.js"></script>
+</body>
+
+</html>
