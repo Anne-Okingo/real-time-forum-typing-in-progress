@@ -14,7 +14,7 @@ export async function renderPosts() {
     loadInitialPosts(Posts);
     initEventListeners(Posts);
   } catch (error) {
-    handleError(error, "Error displaying posts:");
+    handleErrors(error, "Error displaying posts:");
   }
 }
 
@@ -109,4 +109,11 @@ async function navigateToPost(e, mainContent) {
     console.error("Error fetching post details:", error);
     return false;
   }
+}
+
+// Handle errors
+function handleErrors(error, message) {
+  console.error(message, error);
+  const content = document.getElementById("main");
+  content.innerHTML = nullpost();
 }
