@@ -52,3 +52,10 @@ export function updateVotingButtons(voteButton, data) {
   updateButtonUI(upvoteBtn, data.likes_count, data.is_liked);
   updateButtonUI(downvoteBtn, data.dislikes_count, data.is_disliked);
 }
+
+// Update button UI helper
+export function updateButtonUI(button, count, isActive) {
+  const countSpan = button.querySelector("span");
+  countSpan.textContent = count;
+  button.classList.toggle("active", isActive);
+}
