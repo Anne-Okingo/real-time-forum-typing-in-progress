@@ -13,7 +13,7 @@ import {
 } from "./states.js";
 import { displayCreate } from "./posts/createpost.js";
 import { renderPosts } from "./posts/posts.js";
-import { updateInteractionToAllUsers } from "./posts/likes.js";
+import { updatePostVoteCounts } from "./posts/likes.js";
 import { updateCommentCount } from "./posts/comments.js";
 
 let Sender = [];
@@ -200,7 +200,7 @@ async function startSocket() {
     // Handle post interactions (likes, shares)
     } else if (data.type === "interaction") {
       if (data.senderId !== Sender[1]) {  
-        updateInteractionToAllUsers(data); 
+        updatePostVoteCounts(data); 
       }
     
     // Handle new comments
