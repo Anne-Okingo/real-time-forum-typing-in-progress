@@ -80,7 +80,7 @@ function InitContentListeners(mainContent) {
 
     // Handle post click (only if not clicking buttons)
     if (postElement && !e.target.closest(".buttons")) {
-      await handlePostClick(e, mainContent);
+      await navigateToPost(e, mainContent);
       return;
     }
   });
@@ -95,4 +95,18 @@ function InitContentListeners(mainContent) {
         mainContent.innerHTML = allposts(Posts);
       }
     });
+}
+
+async function navigateToPost(e, mainContent) {
+  const postArticle = e.target.closest(".post");
+  const postId = postArticle.getAttribute("data-post-id");
+
+  try {
+    const postDetails = await fetchPostDetails(postId);
+    mainContent.innerHTML = singlepost(postDetails.post);
+    return true;
+  } catch (error) {
+    console.error("Error fetching post details:", error);
+    return false;
+  }
 }
