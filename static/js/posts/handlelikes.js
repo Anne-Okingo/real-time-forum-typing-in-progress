@@ -6,7 +6,7 @@ export async function handleVoteClick(e) {
 
   try {
     const data = await processVote(postId, interactionType);
-    updateVoteButtons(votingButton, data);
+    updateVotingButtons(votingButton, data);
     return true;
   } catch (error) {
     console.error("Error:", error);
@@ -41,4 +41,14 @@ export async function processVote(postId, interactionType) {
   }
 
   return response.json();
+}
+
+// Update voting buttons in UI
+export function updateVotingButtons(voteButton, data) {
+  const article = voteButton.closest("article");
+  const upvoteBtn = article.querySelector(".upvote-btn");
+  const downvoteBtn = article.querySelector(".downvote-btn");
+
+  updateButtonUI(upvoteBtn, data.likes_count, data.is_liked);
+  updateButtonUI(downvoteBtn, data.dislikes_count, data.is_disliked);
 }
