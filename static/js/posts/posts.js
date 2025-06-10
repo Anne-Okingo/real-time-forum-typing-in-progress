@@ -33,7 +33,66 @@ function initEventListeners(posts) {
       console.error("Could not find main element");
       return;
     }
-    setupMainContentListeners(mainContent);
+    InitContentListeners(mainContent);
     setupSidebarEventListener(leftSidebar, posts, mainContent);
   });
+}
+
+function InitContentListeners(mainContent) {
+  mainContent.addEventListener("click", async (e) => {
+    console.log("clicked");
+    // Stop handling if the click was on a link
+    if (e.target.closest("a")) return;
+
+    // Check for specific button clicks first
+    const voteButton = e.target.closest(".upvote-btn, .downvote-btn");
+    const commentButton = e.target.closest(".comment-btn");
+    const postElement = e.target.closest(".post");
+
+    // Handle vote buttons
+    if (voteButton) {
+      await handleVoteClick(e);
+      return;
+    }
+
+    // Handle comment button
+    if (commentButton) {
+      const modal = document.getElementById("commentModal");
+      const commentText = document.getElementById("commentText");
+      const cancelComment = document.getElementById("cancelComment");
+      const submitComment = document.getElementById("submitComment");
+
+      const commentButton = e.target.closest(".comment-btn");
+      currentPostId = commentButton.dataset.postId;
+
+      cancelComment.addEventListener("click", () => {
+        closeCommentModal(modal, currentPostId, commentText);
+      });
+
+      submitComment.addEventListener("click", async () => {
+        await handleCommentSubmission(modal, commentText, currentPostId);
+      });
+
+      console.log(modal);
+      handleCommentClick(modal, commentText);
+      return;
+    }
+
+    // Handle post click (only if not clicking buttons)
+    if (postElement && !e.target.closest(".buttons")) {
+      await handlePostClick(e, mainContent);
+      return;
+    }
+  });
+
+  document
+    .getElementById("new-posts-notification")
+    .addEventListener("click", () => {
+      if (newPostsAvailable) {
+        document.getElementById("new-posts-notification").style.display =
+          "none";
+        setNewPostsAvailable(false);
+        mainContent.innerHTML = allposts(Posts);
+      }
+    });
 }
