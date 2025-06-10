@@ -5,7 +5,7 @@ export async function handleVoteClick(e) {
   const interactionType = isUpvote ? "like" : "dislike";
 
   try {
-    const data = await submitVote(postId, interactionType);
+    const data = await processVote(postId, interactionType);
     updateVoteButtons(votingButton, data);
     return true;
   } catch (error) {
@@ -13,4 +13,32 @@ export async function handleVoteClick(e) {
     alert("Failed to update vote. Please try again.");
     return false;
   }
+}
+
+
+// Submit vote to API
+export async function processVote(postId, interactionType) {
+  const response = await fetch("/api/interactions", {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+    },
+    credentials: "include",
+    body: JSON.stringify({
+      content_id: postId,
+      interaction_type: interactionType,
+    }),
+  });
+  if (response.status === 401) {
+    localStorage.removeItem("userData");
+    localStorage.clear();
+    window.location.href = "/";
+    return;
+  }
+
+  if (!response.ok) {
+    throw new Error("Failed to update interaction");
+  }
+
+  return response.json();
 }
