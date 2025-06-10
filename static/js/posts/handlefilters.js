@@ -1,4 +1,5 @@
-
+import { getUserData } from "../states.js";
+import { allposts } from "../templates.js";
 
 function getFilteredPosts(posts, filterType) {
   const loggedInUser = getUserData().username;
@@ -25,6 +26,32 @@ function getFilteredPosts(posts, filterType) {
   }
 }
 
+function updateViewWithFilter(filter, originalPosts, mainContent) {
+  const posts = originalPosts;
+  const filteredPosts = filterPosts(posts, filter);
+  mainContent.innerHTML = allposts(filteredPosts);
+
+  const mainTitle = document.querySelector(".main-content h2");
+  if (mainTitle) {
+    switch (filter) {
+      case "all":
+        mainTitle.textContent = "All Posts";
+        break;
+      case "created":
+        mainTitle.textContent = "My Posts";
+        break;
+      case "liked":
+        mainTitle.textContent = "Liked Posts";
+        break;
+      default:
+        if (filter.startsWith("category-")) {
+          const categoryName = filter.replace("category-", "");
+          mainTitle.textContent = `${categoryName} Posts`;
+        }
+    }
+  }
+}
+
 export function setupSidebarEventListener(leftSidebar, posts, mainContent) {
   leftSidebar.addEventListener("click", (e) => {
     if (e.target.classList.contains("filter-link")) {
@@ -38,7 +65,8 @@ export function setupSidebarEventListener(leftSidebar, posts, mainContent) {
       // Get the new filter parameter
       const newFilter = e.target.dataset.filter;
       console.log(newFilter);
-      handleFilterChange(newFilter, posts, mainContent);
+      updateViewWithFilter(newFilter, posts, mainContent);
     }
   });
 }
+
