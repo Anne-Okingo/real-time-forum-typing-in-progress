@@ -12,7 +12,7 @@ import {
   setNewPostsAvailable,
 } from "./states.js";
 import { displayCreate } from "./posts/createpost.js";
-import { displayPosts } from "./posts/posts.js";
+import { renderPosts } from "./posts/posts.js";
 import { updateInteractionToAllUsers } from "./posts/likes.js";
 import { updateCommentCount } from "./posts/comments.js";
 
@@ -239,7 +239,7 @@ export async function Homepage() {
   const content = document.getElementById("body");
   content.innerHTML += leftBar(Categories); 
   content.innerHTML += `<div class="main-content" id="main"></div>`; 
-  await displayPosts(); 
+  await renderPosts(); 
   content.innerHTML += rightBar(Users, UserData.username); 
   content.style.display = "grid"; 
 
@@ -574,7 +574,7 @@ window.Chat = async function (username, id) {
   const closechat = document.getElementById("closechat");
   if (closechat) {
     closechat.addEventListener("click", async () => {
-      await displayPosts();
+      await renderPosts();
     });
   }
 };
