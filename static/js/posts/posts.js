@@ -45,12 +45,12 @@ function InitContentListeners(mainContent) {
     if (e.target.closest("a")) return;
 
     // Check for specific button clicks first
-    const voteButton = e.target.closest(".upvote-btn, .downvote-btn");
+    const votingButton = e.target.closest(".upvote-btn, .downvote-btn");
     const commentButton = e.target.closest(".comment-btn");
     const postElement = e.target.closest(".post");
 
     // Handle vote buttons
-    if (voteButton) {
+    if (votingButton) {
       await handleVoteClick(e);
       return;
     }

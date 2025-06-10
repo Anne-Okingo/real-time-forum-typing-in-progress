@@ -1,0 +1,16 @@
+export async function handleVoteClick(e) {
+  const votingButton = e.target.closest(".upvote-btn, .downvote-btn");
+  const postId = votingButton.dataset.postId;
+  const isUpvote = votingButton.classList.contains("upvote-btn");
+  const interactionType = isUpvote ? "like" : "dislike";
+
+  try {
+    const data = await submitVote(postId, interactionType);
+    updateVoteButtons(votingButton, data);
+    return true;
+  } catch (error) {
+    console.error("Error:", error);
+    alert("Failed to update vote. Please try again.");
+    return false;
+  }
+}
