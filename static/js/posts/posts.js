@@ -12,7 +12,7 @@ export async function renderPosts() {
     Posts.push(...posts);
 
     loadInitialPosts(Posts);
-    setupEventListeners(Posts);
+    initEventListeners(Posts);
   } catch (error) {
     handleError(error, "Error displaying posts:");
   }
@@ -22,4 +22,18 @@ export async function renderPosts() {
 function loadInitialPosts(posts) {
   const mainContent = document.getElementById("main");
   mainContent.innerHTML = allposts(posts);
+}
+
+// initialize all event listeners
+function initEventListeners(posts) {
+  setTimeout(() => {
+    const mainContent = document.getElementById("main");
+    const leftSidebar = document.querySelector(".sidebar-left");
+    if (!mainContent || !leftSidebar) {
+      console.error("Could not find main element");
+      return;
+    }
+    setupMainContentListeners(mainContent);
+    setupSidebarEventListener(leftSidebar, posts, mainContent);
+  });
 }
