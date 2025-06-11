@@ -24,3 +24,24 @@ export async function fetchPosts() {
     throw error;
   }
 }
+
+// retrieves post details from API
+export async function fetchPostDetails(postId) {
+  const response = await fetch(`/api/post/details?postID=${postId}`, {
+    method: "GET",
+    headers: { "Content-Type": "application/json" },
+    credentials: "include",
+  });
+  if (response.status === 401) {
+    localStorage.removeItem("userData");
+    localStorage.clear();
+    window.location.href = "/";
+    return;
+  }
+
+  if (!response.ok) {
+    throw new Error(`HTTP error! status: ${response.status}`);
+  }
+
+  return response.json();
+}
