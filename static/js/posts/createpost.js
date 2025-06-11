@@ -79,7 +79,7 @@ function setupFormValidation() {
 
   contentTextarea.addEventListener("input", () => {
     validateInput(contentTextarea, contentErrorDiv, "Content is required");
-    sanitizeContent(contentTextarea);
+    cleanTextareaInput(contentTextarea);
   });
 
   // Check checkboxes when any is clicked
@@ -120,7 +120,7 @@ function validateForm() {
   }
 
   // Sanitize content for script tags
-  sanitizeContent(contentTextarea);
+  cleanTextareaInput(contentTextarea);
 
   // Validate at least one category is selected
   if (!validateCheckboxes(checkboxes, categoriesErrorDiv)) {
@@ -159,4 +159,19 @@ function validateCheckboxes(checkboxes, errorDiv) {
     errorDiv.style.display = "none";
     return true;
   }
+}
+
+
+function cleanTextareaInput(textarea) {
+  // Escape script tags to prevent XSS
+  let content = textarea.value;
+  content = content
+    .replace(
+      /<script\b[^<]*(?:(?!<\/script>)<[^<]*)*<\/script>/gi,
+      "&lt;script&gt;...&lt;/script&gt;"
+    )
+    .replace(/<script/gi, "&lt;script")
+    .replace(/<\/script>/gi, "&lt;/script&gt;");
+
+  textarea.value = content;
 }
