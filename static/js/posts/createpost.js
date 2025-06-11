@@ -129,3 +129,18 @@ function validateForm() {
 
   return isValid;
 }
+
+
+function validateInput(input, errorDiv, errorMessage) {
+  if (!input.value.trim()) {
+    errorDiv.textContent = errorMessage;
+    errorDiv.style.display = "block";
+    input.classList.add("invalid-input");
+    return false;
+  } else {
+    errorDiv.textContent = "";
+    errorDiv.style.display = "none";
+    input.classList.remove("invalid-input");
+    return true;
+  }
+}
