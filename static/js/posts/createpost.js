@@ -90,3 +90,42 @@ function setupFormValidation() {
     });
   });
 }
+
+
+function validateForm() {
+  const form = document.getElementById("create-post-form");
+  const titleInput = form.querySelector('input[name="title"]');
+  const contentTextarea = form.querySelector('textarea[name="content"]');
+  const checkboxes = form.querySelectorAll(".category-checkbox");
+  const titleErrorDiv = form.querySelector(
+    'input[name="title"] + .error-message'
+  );
+  const contentErrorDiv = form.querySelector(
+    'textarea[name="content"] + .error-message'
+  );
+  const categoriesErrorDiv = document.querySelector(
+    ".categories-grid + .error-message"
+  );
+
+  let isValid = true;
+
+  // Validate title
+  if (!validateInput(titleInput, titleErrorDiv, "Title is required")) {
+    isValid = false;
+  }
+
+  // Validate content
+  if (!validateInput(contentTextarea, contentErrorDiv, "Content is required")) {
+    isValid = false;
+  }
+
+  // Sanitize content for script tags
+  sanitizeContent(contentTextarea);
+
+  // Validate at least one category is selected
+  if (!validateCheckboxes(checkboxes, categoriesErrorDiv)) {
+    isValid = false;
+  }
+
+  return isValid;
+}
