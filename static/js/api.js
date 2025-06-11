@@ -11,9 +11,9 @@ import {
   Posts,
   setNewPostsAvailable,
 } from "./states.js";
-import { displayCreate } from "./posts/createpost.js";
-import { displayPosts } from "./posts/posts.js";
-import { updateInteractionToAllUsers } from "./posts/likes.js";
+import { renderCreatePostForm } from "./posts/createpost.js";
+import { renderPosts } from "./posts/posts.js";
+import { updatePostVoteCounts } from "./posts/likes.js";
 import { updateCommentCount } from "./posts/comments.js";
 
 let Sender = [];
@@ -200,7 +200,7 @@ async function startSocket() {
     // Handle post interactions (likes, shares)
     } else if (data.type === "interaction") {
       if (data.senderId !== Sender[1]) {  
-        updateInteractionToAllUsers(data); 
+        updatePostVoteCounts(data); 
       }
     
     // Handle new comments
@@ -239,14 +239,14 @@ export async function Homepage() {
   const content = document.getElementById("body");
   content.innerHTML += leftBar(Categories); 
   content.innerHTML += `<div class="main-content" id="main"></div>`; 
-  await displayPosts(); 
+  await renderPosts(); 
   content.innerHTML += rightBar(Users, UserData.username); 
   content.style.display = "grid"; 
 
   // Set up event listeners for interactive elements
   const create = document.getElementById("create-post-btn");
   if (create) {
-    create.addEventListener("click", displayCreate); 
+    create.addEventListener("click", renderCreatePostForm); 
   }
   
   const logoutBtn = document.getElementById("logout-btn");
@@ -574,7 +574,7 @@ window.Chat = async function (username, id) {
   const closechat = document.getElementById("closechat");
   if (closechat) {
     closechat.addEventListener("click", async () => {
-      await displayPosts();
+      await renderPosts();
     });
   }
 };
