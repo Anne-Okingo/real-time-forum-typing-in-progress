@@ -51,3 +51,42 @@ export function renderCreatePostForm() {
     mainSection.innerHTML = allposts(Posts);
   });
 }
+
+function setupFormValidation() {
+  const form = document.getElementById("create-post-form");
+  const titleInput = form.querySelector('input[name="title"]');
+  const contentTextarea = form.querySelector('textarea[name="content"]');
+
+  // Add error message containers
+  const titleErrorDiv = document.createElement("div");
+  titleErrorDiv.className = "error-message";
+  titleInput.insertAdjacentElement("afterend", titleErrorDiv);
+
+  const contentErrorDiv = document.createElement("div");
+  contentErrorDiv.className = "error-message";
+  contentTextarea.insertAdjacentElement("afterend", contentErrorDiv);
+
+  const categoriesErrorDiv = document.createElement("div");
+  categoriesErrorDiv.className = "error-message";
+  document
+    .querySelector(".categories-grid")
+    .insertAdjacentElement("afterend", categoriesErrorDiv);
+
+  // Add real-time validation
+  titleInput.addEventListener("input", () => {
+    validateInput(titleInput, titleErrorDiv, "Title is required");
+  });
+
+  contentTextarea.addEventListener("input", () => {
+    validateInput(contentTextarea, contentErrorDiv, "Content is required");
+    sanitizeContent(contentTextarea);
+  });
+
+  // Check checkboxes when any is clicked
+  const checkboxes = form.querySelectorAll(".category-checkbox");
+  checkboxes.forEach((checkbox) => {
+    checkbox.addEventListener("change", () => {
+      validateCheckboxes(checkboxes, categoriesErrorDiv);
+    });
+  });
+}
