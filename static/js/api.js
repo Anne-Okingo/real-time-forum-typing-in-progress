@@ -11,7 +11,7 @@ import {
   Posts,
   setNewPostsAvailable,
 } from "./states.js";
-import { displayCreate } from "./posts/createpost.js";
+import { renderCreatePostForm } from "./posts/createpost.js";
 import { renderPosts } from "./posts/posts.js";
 import { updatePostVoteCounts } from "./posts/likes.js";
 import { updateCommentCount } from "./posts/comments.js";
@@ -246,7 +246,7 @@ export async function Homepage() {
   // Set up event listeners for interactive elements
   const create = document.getElementById("create-post-btn");
   if (create) {
-    create.addEventListener("click", displayCreate); 
+    create.addEventListener("click", renderCreatePostForm); 
   }
   
   const logoutBtn = document.getElementById("logout-btn");
