@@ -38,3 +38,24 @@ export async function submitComment(postId, comment) {
 
   return response.json();
 }
+
+// Update comment count in UI
+export function updateCommentCount(postId, count) {
+  const commentBtn = document.querySelector(
+    `.comment-btn[data-post-id="${postId}"]`
+  );
+  if (!commentBtn) {
+    console.error(
+      `Could not find comment button with data-post-id="${postId}"`
+    );
+    return;
+  }
+
+  const commentSpan = commentBtn.querySelector("span");
+  if (!commentSpan) {
+    console.error("Could not find comment count span");
+    return;
+  }
+
+  commentSpan.textContent = count;
+}
