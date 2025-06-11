@@ -4,3 +4,10 @@ export function displayCommentModal(modal, commentText) {
   commentText.value = "";
   commentText.focus();
 }
+
+// Close comment modal and reset values
+export function closeCommentModal(modal, currentPostId, commentText) {
+  modal.style.display = "none";
+  currentPostId = null;
+  if (commentText) commentText.value = "";
+}
