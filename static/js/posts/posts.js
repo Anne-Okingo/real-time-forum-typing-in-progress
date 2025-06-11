@@ -1,7 +1,7 @@
 import { allposts, singlepost, nullpost } from "../templates.js";
 import { fetchPosts, fetchPostDetails } from "./fetchposts.js";
 import { handleVoteClick } from "./likes.js";
-import { displayCommentModal, handleCommentSubmission, closeCommentModal } from "./comments.js";
+import { handleCommentClick, handleCommentSubmission, closeCommentModal } from "./comments.js";
 import { setupSidebarEventListener } from "./filter.js";
 import { Posts, newPostsAvailable, setNewPostsAvailable } from "../states.js";
 
@@ -74,7 +74,7 @@ function InitContentListeners(mainContent) {
       });
 
       console.log(modal);
-      displayCommentModal(modal, commentText);
+      handleCommentClick(modal, commentText);
       return;
     }
 
