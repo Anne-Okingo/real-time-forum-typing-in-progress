@@ -144,3 +144,19 @@ function validateInput(input, errorDiv, errorMessage) {
     return true;
   }
 }
+
+function validateCheckboxes(checkboxes, errorDiv) {
+  const isAnyChecked = Array.from(checkboxes).some(
+    (checkbox) => checkbox.checked
+  );
+
+  if (!isAnyChecked) {
+    errorDiv.textContent = "Please select at least one category";
+    errorDiv.style.display = "block";
+    return false;
+  } else {
+    errorDiv.textContent = "";
+    errorDiv.style.display = "none";
+    return true;
+  }
+}
