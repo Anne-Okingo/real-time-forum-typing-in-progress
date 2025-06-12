@@ -1,7 +1,9 @@
 import { Categories, Posts } from "../states.js";
-import { createpost, allposts } from "../uitemplates.js";
+import { createpost, allposts } from "../templates.js";
 
-export function displayCreate() {
+
+
+export function renderCreatePostForm() {
   const mainSection = document.getElementById("main");
   mainSection.innerHTML = createpost(Categories);
 
@@ -77,7 +79,7 @@ function setupFormValidation() {
 
   contentTextarea.addEventListener("input", () => {
     validateInput(contentTextarea, contentErrorDiv, "Content is required");
-    sanitizeContent(contentTextarea);
+    cleanTextareaInput(contentTextarea);
   });
 
   // Check checkboxes when any is clicked
@@ -88,6 +90,7 @@ function setupFormValidation() {
     });
   });
 }
+
 
 function validateForm() {
   const form = document.getElementById("create-post-form");
@@ -117,7 +120,7 @@ function validateForm() {
   }
 
   // Sanitize content for script tags
-  sanitizeContent(contentTextarea);
+  cleanTextareaInput(contentTextarea);
 
   // Validate at least one category is selected
   if (!validateCheckboxes(checkboxes, categoriesErrorDiv)) {
@@ -126,6 +129,7 @@ function validateForm() {
 
   return isValid;
 }
+
 
 function validateInput(input, errorDiv, errorMessage) {
   if (!input.value.trim()) {
@@ -157,7 +161,8 @@ function validateCheckboxes(checkboxes, errorDiv) {
   }
 }
 
-function sanitizeContent(textarea) {
+
+function cleanTextareaInput(textarea) {
   // Escape script tags to prevent XSS
   let content = textarea.value;
   content = content

@@ -1,34 +1,31 @@
-import { allposts, singlepost, nullpost } from "../uitemplates.js";
+import { allposts, singlepost, nullpost } from "../templates.js";
 import { fetchPosts, fetchPostDetails } from "./fetchposts.js";
 import { handleVoteClick } from "./likes.js";
 import { handleCommentClick, handleCommentSubmission, closeCommentModal } from "./comments.js";
 import { setupSidebarEventListener } from "./filter.js";
 import { Posts, newPostsAvailable, setNewPostsAvailable } from "../states.js";
-// Main function to display posts
 
-let currentPostId = null;
-
-export async function displayPosts() {
+export async function renderPosts() {
   try {
     const posts = await fetchPosts();
     Posts.length = 0;
     Posts.push(...posts);
 
-    renderInitialPosts(Posts);
-    setupEventListeners(Posts);
+    loadInitialPosts(Posts);
+    initEventListeners(Posts);
   } catch (error) {
-    handleError(error, "Error displaying posts its ok:");
+    handleErrors(error, "Error displaying posts:");
   }
 }
 
 // Render initial posts to the page
-function renderInitialPosts(posts) {
+function loadInitialPosts(posts) {
   const mainContent = document.getElementById("main");
   mainContent.innerHTML = allposts(posts);
 }
 
-// Setup all event listeners
-function setupEventListeners(posts) {
+// initialize all event listeners
+function initEventListeners(posts) {
   setTimeout(() => {
     const mainContent = document.getElementById("main");
     const leftSidebar = document.querySelector(".sidebar-left");
@@ -36,24 +33,24 @@ function setupEventListeners(posts) {
       console.error("Could not find main element");
       return;
     }
-    setupMainContentListeners(mainContent);
+    InitContentListeners(mainContent);
     setupSidebarEventListener(leftSidebar, posts, mainContent);
   });
 }
 
-function setupMainContentListeners(mainContent) {
+function InitContentListeners(mainContent) {
   mainContent.addEventListener("click", async (e) => {
     console.log("clicked");
     // Stop handling if the click was on a link
     if (e.target.closest("a")) return;
 
     // Check for specific button clicks first
-    const voteButton = e.target.closest(".upvote-btn, .downvote-btn");
+    const votingButton = e.target.closest(".upvote-btn, .downvote-btn");
     const commentButton = e.target.closest(".comment-btn");
     const postElement = e.target.closest(".post");
 
     // Handle vote buttons
-    if (voteButton) {
+    if (votingButton) {
       await handleVoteClick(e);
       return;
     }
@@ -83,7 +80,7 @@ function setupMainContentListeners(mainContent) {
 
     // Handle post click (only if not clicking buttons)
     if (postElement && !e.target.closest(".buttons")) {
-      await handlePostClick(e, mainContent);
+      await navigateToPost(e, mainContent);
       return;
     }
   });
@@ -99,7 +96,8 @@ function setupMainContentListeners(mainContent) {
       }
     });
 }
-async function handlePostClick(e, mainContent) {
+
+async function navigateToPost(e, mainContent) {
   const postArticle = e.target.closest(".post");
   const postId = postArticle.getAttribute("data-post-id");
 
@@ -114,7 +112,7 @@ async function handlePostClick(e, mainContent) {
 }
 
 // Handle errors
-function handleError(error, message) {
+function handleErrors(error, message) {
   console.error(message, error);
   const content = document.getElementById("main");
   content.innerHTML = nullpost();
