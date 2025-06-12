@@ -5,10 +5,6 @@ import (
 	"net/http"
 )
 
-type User struct {
-	ID string `json:"username"`
-}
-
 //endpoint is typically called by the frontend to Show online users in a chat,
 //  display user lists and Update real-time status 
 func (h *Handler) GetUsersHandler(w http.ResponseWriter, r *http.Request) {
