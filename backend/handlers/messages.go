@@ -89,7 +89,7 @@ func (h *Handler) HandleWebSocket(w http.ResponseWriter, r *http.Request) {
 
 	// Broadcast that the user is online
 	broadcastOnlineStatus(user.UserID, user.Name, true)
-	log.Println("User connected:", user)
+	// log.Println("User connected:", user)
 
 	// Listen for incoming messages
 	for {
