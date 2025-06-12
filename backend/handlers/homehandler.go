@@ -16,12 +16,12 @@ func (h *Handler) GetPosts(w http.ResponseWriter, r *http.Request) {
 	w.Header().Set("Content-Type", "application/json")
 	user_id, ok := r.Context().Value(UserIDKey).(string)
 	if !ok {
-		ServerErrorHandler(w,r)
+		ServerErrorHandler(w, r)
 		return
 	}
 	posts, err := h.Users.GetAllPosts(user_id)
 	if err != nil {
-		ServerErrorHandler(w,r)
+		ServerErrorHandler(w, r)
 		return
 	}
 	// Return successful response

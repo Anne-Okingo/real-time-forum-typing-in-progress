@@ -54,7 +54,7 @@ func TestUserExists(t *testing.T) {
 	userModel := UserModel{DB: db}
 
 	// Insert a user first
-	err := userModel.InsertUser("2222","Jane", "Doe", "janedoe", "jane@example.com", "Female", "securepass", 28)
+	err := userModel.InsertUser("2222", "Jane", "Doe", "janedoe", "jane@example.com", "Female", "securepass", 28)
 	if err != nil {
 		t.Fatalf("InsertUser failed: %v", err)
 	}

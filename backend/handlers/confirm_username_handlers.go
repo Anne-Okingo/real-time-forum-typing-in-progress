@@ -17,12 +17,12 @@ func (h *Handler) ConfirmUserName(w http.ResponseWriter, r *http.Request) {
 
 	err := json.NewDecoder(r.Body).Decode(&data)
 	if err != nil {
-		BadRequestHandler(w,r)
+		BadRequestHandler(w, r)
 		return
 	}
 	exists, err := h.Users.UserExists(data.Email, data.Username)
 	if err != nil {
-		NotAuthorized(w,r)
+		NotAuthorized(w, r)
 		return
 	}
 	if exists {

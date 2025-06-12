@@ -25,16 +25,16 @@ func (app *App) AuthMiddleware(next http.HandlerFunc) http.HandlerFunc {
 		sessionCookie, err := r.Cookie("session_id")
 		if err != nil {
 			if err == http.ErrNoCookie {
-				handlers.NotAuthorized(w,r)
+				handlers.NotAuthorized(w, r)
 				return
 			}
-			handlers.BadRequestHandler(w,r)
+			handlers.BadRequestHandler(w, r)
 			return
 		}
 
 		userID, err := app.Users.GetUserIdFromSession(sessionCookie.Value)
 		if err != nil {
-			handlers.NotAuthorized(w,r)
+			handlers.NotAuthorized(w, r)
 			return
 		}
 		// Check if session has expired
@@ -55,7 +55,7 @@ func (app *App) AuthMiddleware(next http.HandlerFunc) http.HandlerFunc {
 				MaxAge:   -1,
 				Expires:  time.Now().Add(-24 * time.Hour),
 			})
-			handlers.NotAuthorized(w,r)
+			handlers.NotAuthorized(w, r)
 			return
 		}
 		// Add user ID to request context for handlers to use

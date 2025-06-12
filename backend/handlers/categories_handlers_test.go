@@ -58,7 +58,7 @@ func TestGetCategoriesHandler_Success(t *testing.T) {
 
 	// Call handler
 	w.Header().Set("Content-Type", "application/json")
-	
+
 	categories, err := handler.Users.GetAllCategories()
 	if err != nil {
 		t.Fatalf("Unexpected error: %v", err)
@@ -117,7 +117,7 @@ func TestGetCategoriesHandler_DatabaseError(t *testing.T) {
 	}
 
 	handler := &TestCategoryHandler{Users: mockCategoryModel}
-	
+
 	w := httptest.NewRecorder()
 
 	// Simulate handler logic
@@ -153,7 +153,7 @@ func TestGetCategoriesHandler_EmptyCategoryList(t *testing.T) {
 	}
 
 	handler := &TestCategoryHandler{Users: mockCategoryModel}
-	
+
 	w := httptest.NewRecorder()
 
 	// Simulate handler logic
@@ -203,7 +203,7 @@ func TestGetCategoriesHandler_ContentTypeHeader(t *testing.T) {
 	}
 
 	handler := &TestCategoryHandler{Users: mockCategoryModel}
-	
+
 	w := httptest.NewRecorder()
 
 	// Simulate handler logic
@@ -227,7 +227,7 @@ func BenchmarkGetCategoriesHandler(b *testing.B) {
 	mockCategories := make([]Category, 1000)
 	for i := 0; i < 1000; i++ {
 		mockCategories[i] = Category{
-			ID:   strconv.Itoa(i), // Fixed: Use strconv to convert int to string
+			ID:   strconv.Itoa(i),               // Fixed: Use strconv to convert int to string
 			Name: "Category " + strconv.Itoa(i), // Fixed: Use strconv here too
 		}
 	}

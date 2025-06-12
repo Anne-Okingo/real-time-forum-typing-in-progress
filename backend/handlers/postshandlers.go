@@ -89,31 +89,31 @@ func (h *Handler) CreatePost(w http.ResponseWriter, r *http.Request) {
 	// Start database transaction
 	tx, err := h.Users.DB.Begin()
 	if err != nil {
-		ServerErrorHandler(w,r)
+		ServerErrorHandler(w, r)
 		return
 	}
 	defer tx.Rollback()
 
 	err = h.Users.InsertContent(tx, post)
 	if err != nil {
-		ServerErrorHandler(w,r)
+		ServerErrorHandler(w, r)
 		return
 	}
 	// Insert categories
 	for _, categoryID := range categories {
 		err = h.Users.InsertPostCategory(tx, post.ID, categoryID)
 		if err != nil {
-			ServerErrorHandler(w,r)
-		return
+			ServerErrorHandler(w, r)
+			return
 		}
 	}
 	if err := tx.Commit(); err != nil {
-		ServerErrorHandler(w,r)
+		ServerErrorHandler(w, r)
 		return
 	}
 	responsePost, err := h.Users.GetPost(post.ID, post.AuthorID)
 	if err != nil {
-		ServerErrorHandler(w,r)
+		ServerErrorHandler(w, r)
 		return
 	}
 	// Prepare response

@@ -36,7 +36,7 @@ func main() {
 
 	// Initialize database tables
 	app.Users.InitTables()
-	
+
 	// Insert default categories
 	database.InsertCategories(db)
 
