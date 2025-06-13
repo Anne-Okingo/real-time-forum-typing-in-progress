@@ -307,14 +307,6 @@ const renderComments = (comments) => {
               comment.dislikes_count
             }</span>
           </button>
-                     
-          <button class="action-button comment-btn" data-post-id="${
-            comment.comment_id
-          }">
-            <i class="fa-regular fa-comment"></i><span>${
-              comment.comments_count
-            }</span>
-          </button>
         </footer>
 
       ${
