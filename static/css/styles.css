@@ -342,7 +342,7 @@ body {
 }
 
 #create-post-btn {
-  background: linear-gradient(135deg, var(--neon-blue), #00ffaa);
+  background: #007bff; /* Bootstrap primary blue */
 }
 
 .submit-btn,

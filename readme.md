@@ -104,5 +104,24 @@ You may only use:
 git clone https://learn.zone01kisumu.ke/git/coketch/real-time-forum.git
 cd real_time_forum
 
-# Start the Go backend server (assuming main.go is ready)
-go run main.go
+# Start the Go backend server 
+go run ./backend
+```
+or
+
+## run the make file
+
+```bash
+make
+```
+
+## License
+
+- [MIT License](LICENSE) 
+
+## Contributors
+
+- [Anne-Okingo](https://github.com/Anne-Okingo)
+- [Cynthia Oketch](https://github.com/CynthiaOketch) 
+
+
