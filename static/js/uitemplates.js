@@ -6,7 +6,7 @@ import { Dateformatter} from "./handletime.js";
 export const loginTemplate = () => `
   <div class="login-form-container">
     <h1>Login</h1>
-    <input type="text" id="login-username" placeholder="Username or Email" class="input-field" />
+    <input type="text" id="login-username" placeholder="Nickname or Email" class="input-field" />
     <br /><br />
     <input type="password" id="login-password" placeholder="Password" class="input-field" />
     <div id="logincheck" style="display:none;color:red;"></div>
@@ -25,7 +25,7 @@ export const signupTemplate = () => `
     <input type="text" id="second-name" placeholder="Surname" class="input-field" required />
     <div id="secondcheck" style="display:none;color:red;"></div>
     <br /><br />
-    <input type="text" id="signup-username" placeholder="Username" class="input-field" required />
+    <input type="text" id="signup-username" placeholder="Nickname" class="input-field" required />
     <div id="nameavailable" style="display:none;color:red;"></div>
     <br /><br />
     <input type="email" id="signup-email" placeholder="Email" class="input-field" required />
@@ -305,14 +305,6 @@ const renderComments = (comments) => {
           }" aria-label="Downvote" data-post-id="${comment.comment_id}">
             <i class="fa-solid fa-thumbs-down"></i><span>${
               comment.dislikes_count
-            }</span>
-          </button>
-                     
-          <button class="action-button comment-btn" data-post-id="${
-            comment.comment_id
-          }">
-            <i class="fa-regular fa-comment"></i><span>${
-              comment.comments_count
             }</span>
           </button>
         </footer>

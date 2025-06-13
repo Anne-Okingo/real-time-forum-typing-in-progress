@@ -517,40 +517,68 @@ function ChangeOnlineStatus(id, online) {
   }
 }
 
-
-
 // Initializes a chat interface with another user
-
 window.Chat = async function (username, id) {
   console.log(`Starting chat with ${username}`);
   
   const mainSection = document.getElementById("main");
-  mainSection.innerHTML = startchat(username); 
+  mainSection.innerHTML = startchat(username);
   
-  let page = 1; 
-  let isLoading = false; 
+  let page = 1;
+  let isLoading = false;
+  let hasMoreMessages = true;
   
   // Store recipient info globally [username, id]
   Reciever = [username, id];
   
-
-  await fetchMessages(); 
-  await displayMessages(page); 
-
-  // Set up infinite scroll for message history
+  await fetchMessages();
+  await displayMessages(page);
+  
+  // Set up infinite scroll for message history with throttling
   const chatMessages = document.getElementById("chat-messages");
   if (chatMessages) {
+    let lastScrollTime = 0;
+    const scrollThrottleDelay = 300; // 300ms throttle for scroll
+    
     chatMessages.addEventListener("scroll", async () => {
-
-      if (chatMessages.scrollTop === 0 && !isLoading) {
-        isLoading = true; 
-        page++; 
-        await displayMessages(page); 
-        isLoading = false; 
+      const now = Date.now();
+      
+      // Throttle scroll events - only execute once every 300ms
+      if (now - lastScrollTime < scrollThrottleDelay) {
+        return;
+      }
+      
+      if (chatMessages.scrollTop === 0 && !isLoading && hasMoreMessages) {
+        lastScrollTime = now;
+        isLoading = true;
+        
+        // Check if there are more messages to load
+        const totalMessages = Messages.length;
+        const nextPageStart = page * 10;
+        
+        if (nextPageStart >= totalMessages) {
+          hasMoreMessages = false;
+          isLoading = false;
+          console.log("No more messages to load");
+          return;
+        }
+        
+        page++;
+        console.log(`Loading page ${page} - showing 10 more messages`);
+        await displayMessages(page);
+        
+        // Check if we've reached the end after this load
+        const newPageStart = page * 10;
+        if (newPageStart >= totalMessages) {
+          hasMoreMessages = false;
+          console.log("Reached end of messages");
+        }
+        
+        isLoading = false;
       }
     });
   }
-
+  
   // Set up message sending functionality
   const sendBtn = document.getElementById("send-btn");
   if (sendBtn) {
@@ -559,17 +587,29 @@ window.Chat = async function (username, id) {
   
   document.addEventListener("keydown", function (event) {
     if (event.key === "Enter" && !event.shiftKey) {
-      event.preventDefault(); 
-      sendMessage(); 
+      event.preventDefault();
+      sendMessage();
     }
   });
-
-  // Set up typing indicator
+  
+  // Set up typing indicator with throttling
   const chatInput = document.getElementById("chat-textarea");
   if (chatInput) {
-    chatInput.addEventListener("input", sendTyping); 
+    let lastTypingTime = 0;
+    const typingThrottleDelay = 1000; // 1 second throttle for typing
+    
+    chatInput.addEventListener("input", () => {
+      const now = Date.now();
+      
+      // Throttle typing events - only execute once every 1000ms
+      if (now - lastTypingTime >= typingThrottleDelay) {
+        lastTypingTime = now;
+        sendTyping();
+        console.log("Typing indicator sent");
+      }
+    });
   }
-
+  
   // Set up chat close button
   const closechat = document.getElementById("closechat");
   if (closechat) {
