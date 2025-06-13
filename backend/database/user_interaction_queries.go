@@ -14,9 +14,9 @@ func (m *UserModel) AddUserInteraction(interaction *models.UserInteraction) erro
 		AND interaction_type = ?`
 
 	var count int
-	err := m.DB.QueryRow(checkQuery, 
-		interaction.UserID, 
-		interaction.ContentID, 
+	err := m.DB.QueryRow(checkQuery,
+		interaction.UserID,
+		interaction.ContentID,
 		interaction.InteractionType).Scan(&count)
 	if err != nil {
 		return err
@@ -29,10 +29,10 @@ func (m *UserModel) AddUserInteraction(interaction *models.UserInteraction) erro
 			WHERE user_id = ? 
 			AND content_id = ? 
 			AND interaction_type = ?`
-		
-		_, err = m.DB.Exec(deleteQuery, 
-			interaction.UserID, 
-			interaction.ContentID, 
+
+		_, err = m.DB.Exec(deleteQuery,
+			interaction.UserID,
+			interaction.ContentID,
 			interaction.InteractionType)
 		return err
 	}
@@ -42,12 +42,12 @@ func (m *UserModel) AddUserInteraction(interaction *models.UserInteraction) erro
 		INSERT INTO USER_INTERACTIONS 
 		(interaction_id, user_id, content_id, interaction_type) 
 		VALUES (?, ?, ?, ?)`
-	
+
 	_, err = m.DB.Exec(insertQuery,
 		interaction.InteractionID,
 		interaction.UserID,
 		interaction.ContentID,
 		interaction.InteractionType)
-	
+
 	return err
 }

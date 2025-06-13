@@ -31,16 +31,16 @@ func (h *Handler) LoginHandler(w http.ResponseWriter, r *http.Request) {
 
 	err := json.NewDecoder(r.Body).Decode(&req)
 	if err != nil {
-		BadRequestHandler(w,r)
+		BadRequestHandler(w, r)
 		return
 	}
 	user, err := h.Users.GetUserByEmailOrUsername(req.Username)
 	if err != nil {
-		NotAuthorized(w,r)
+		NotAuthorized(w, r)
 		return
 	}
 	if !utils.CompareHash(user.PasswordHash, req.Password) {
-		NotAuthorized(w,r)
+		NotAuthorized(w, r)
 		return
 	}
 
@@ -48,7 +48,7 @@ func (h *Handler) LoginHandler(w http.ResponseWriter, r *http.Request) {
 
 	err = h.Users.CreateSession(sessionID, user.ID)
 	if err != nil {
-		ServerErrorHandler(w,r)
+		ServerErrorHandler(w, r)
 		return
 	}
 

@@ -2,7 +2,6 @@ package middleware
 
 import (
 	"context"
-	"encoding/json"
 	"net/http"
 	"strings"
 	"time"
@@ -16,16 +15,6 @@ type ErrorResponse struct {
 	Message string `json:"message"`
 }
 
-// SendJSONError sends a JSON error response
-func SendJSONError(w http.ResponseWriter, status int, message string) {
-	w.Header().Set("Content-Type", "application/json")
-	w.WriteHeader(status)
-	json.NewEncoder(w).Encode(ErrorResponse{
-		Status:  "error",
-		Message: message,
-	})
-}
-
 // AuthMiddleware checks for authentication before proceeding
 func (app *App) AuthMiddleware(next http.HandlerFunc) http.HandlerFunc {
 	return func(w http.ResponseWriter, r *http.Request) {
@@ -36,16 +25,16 @@ func (app *App) AuthMiddleware(next http.HandlerFunc) http.HandlerFunc {
 		sessionCookie, err := r.Cookie("session_id")
 		if err != nil {
 			if err == http.ErrNoCookie {
-				handlers.NotAuthorized(w,r)
+				handlers.NotAuthorized(w, r)
 				return
 			}
-			handlers.BadRequestHandler(w,r)
+			handlers.BadRequestHandler(w, r)
 			return
 		}
 
 		userID, err := app.Users.GetUserIdFromSession(sessionCookie.Value)
 		if err != nil {
-			handlers.NotAuthorized(w,r)
+			handlers.NotAuthorized(w, r)
 			return
 		}
 		// Check if session has expired
@@ -66,7 +55,7 @@ func (app *App) AuthMiddleware(next http.HandlerFunc) http.HandlerFunc {
 				MaxAge:   -1,
 				Expires:  time.Now().Add(-24 * time.Hour),
 			})
-			handlers.NotAuthorized(w,r)
+			handlers.NotAuthorized(w, r)
 			return
 		}
 		// Add user ID to request context for handlers to use

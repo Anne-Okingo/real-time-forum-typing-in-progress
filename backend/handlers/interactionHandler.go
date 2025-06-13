@@ -24,12 +24,12 @@ type InteractionResponse struct {
 func (h *Handler) HandleInteraction(w http.ResponseWriter, r *http.Request) {
 	user_id, ok := r.Context().Value(UserIDKey).(string)
 	if !ok {
-		ServerErrorHandler(w,r)
+		ServerErrorHandler(w, r)
 		return
 	}
 	var req InteractionRequest
 	if err := json.NewDecoder(r.Body).Decode(&req); err != nil {
-		BadRequestHandler(w,r)
+		BadRequestHandler(w, r)
 		return
 	}
 
@@ -40,12 +40,12 @@ func (h *Handler) HandleInteraction(w http.ResponseWriter, r *http.Request) {
 		InteractionType: req.InteractionType,
 	}
 	if err := h.Users.AddUserInteraction(interaction); err != nil {
-		ServerErrorHandler(w,r)
+		ServerErrorHandler(w, r)
 		return
 	}
 	post, err := h.Users.GetPost(req.ContentID, user_id)
 	if err != nil {
-		ServerErrorHandler(w,r)
+		ServerErrorHandler(w, r)
 		return
 	}
 	response := InteractionResponse{
@@ -60,13 +60,13 @@ func (h *Handler) HandleInteraction(w http.ResponseWriter, r *http.Request) {
 	json.NewEncoder(w).Encode(response)
 
 	message := Message{
-		Type:       "interaction",
-		SenderID:   user_id,
-		Post:       response,
+		Type:     "interaction",
+		SenderID: user_id,
+		Post:     response,
 	}
 
 	for userid, conn := range users {
-		if userid != user_id{
+		if userid != user_id {
 			conn.WriteJSON(message)
 		}
 	}

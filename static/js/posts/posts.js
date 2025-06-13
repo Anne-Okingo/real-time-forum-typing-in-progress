@@ -1,9 +1,11 @@
-import { allposts, singlepost, nullpost } from "../templates.js";
+import { allposts, singlepost, nullpost } from "../uitemplates.js";
 import { fetchPosts, fetchPostDetails } from "./fetchposts.js";
 import { handleVoteClick } from "./likes.js";
 import { handleCommentClick, handleCommentSubmission, closeCommentModal } from "./comments.js";
 import { setupSidebarEventListener } from "./filter.js";
 import { Posts, newPostsAvailable, setNewPostsAvailable } from "../states.js";
+
+let currentPostId = null
 
 export async function renderPosts() {
   try {
@@ -39,8 +41,44 @@ function initEventListeners(posts) {
 }
 
 function InitContentListeners(mainContent) {
+  // Get modal elements ONCE (better performance)
+  const modal = document.getElementById("commentModal");
+  const commentText = document.getElementById("commentText");
+  const cancelComment = document.getElementById("cancelComment");
+  const submitComment = document.getElementById("submitComment");
+
+  // Set up modal event listeners ONCE
+  cancelComment.addEventListener("click", () => {
+    closeCommentModal(modal, commentText);
+  });
+
+  submitComment.addEventListener("click", async () => {
+    const commentValue = commentText.value.trim();
+    
+    if (!currentPostId || !commentValue) {
+      if (!currentPostId) {
+        console.error('No post selected');
+        alert('Please select a post to comment on');
+      }
+      if (!commentValue) {
+        console.error('Empty comment');
+        alert('Comment cannot be empty');
+      }
+      return;
+    }
+
+    try {
+      await handleCommentSubmission(modal, commentText, currentPostId);
+    } catch (error) {
+      console.error('Comment submission failed:', error);
+      alert('Failed to submit comment');
+    }
+  });
+
+  // Main click handler
   mainContent.addEventListener("click", async (e) => {
     console.log("clicked");
+    
     // Stop handling if the click was on a link
     if (e.target.closest("a")) return;
 
@@ -57,23 +95,14 @@ function InitContentListeners(mainContent) {
 
     // Handle comment button
     if (commentButton) {
-      const modal = document.getElementById("commentModal");
-      const commentText = document.getElementById("commentText");
-      const cancelComment = document.getElementById("cancelComment");
-      const submitComment = document.getElementById("submitComment");
-
-      const commentButton = e.target.closest(".comment-btn");
-      currentPostId = commentButton.dataset.postId;
-
-      cancelComment.addEventListener("click", () => {
-        closeCommentModal(modal, currentPostId, commentText);
-      });
-
-      submitComment.addEventListener("click", async () => {
-        await handleCommentSubmission(modal, commentText, currentPostId);
-      });
-
-      console.log(modal);
+      currentPostId = commentButton.getAttribute('data-post-id');
+      console.log('Current Post ID:', currentPostId);
+      
+      if (!currentPostId) {
+        console.error('No data-post-id found on:', commentButton);
+        return;
+      }
+      
       handleCommentClick(modal, commentText);
       return;
     }
@@ -85,16 +114,14 @@ function InitContentListeners(mainContent) {
     }
   });
 
-  document
-    .getElementById("new-posts-notification")
-    .addEventListener("click", () => {
-      if (newPostsAvailable) {
-        document.getElementById("new-posts-notification").style.display =
-          "none";
-        setNewPostsAvailable(false);
-        mainContent.innerHTML = allposts(Posts);
-      }
-    });
+  // New posts notification handler
+  document.getElementById("new-posts-notification").addEventListener("click", () => {
+    if (newPostsAvailable) {
+      document.getElementById("new-posts-notification").style.display = "none";
+      setNewPostsAvailable(false);
+      mainContent.innerHTML = allposts(Posts);
+    }
+  });
 }
 
 async function navigateToPost(e, mainContent) {

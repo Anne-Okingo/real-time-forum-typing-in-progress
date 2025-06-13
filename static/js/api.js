@@ -13,7 +13,7 @@ import {
 } from "./states.js";
 import { renderCreatePostForm } from "./posts/createpost.js";
 import { renderPosts } from "./posts/posts.js";
-import { updatePostVoteCounts } from "./posts/likes.js";
+import { updatePostVoteCounts } from "./posts/handlelikes.js";
 import { updateCommentCount } from "./posts/comments.js";
 
 let Sender = [];
@@ -436,7 +436,7 @@ function sendTyping() {
   const data = {
     senderId: Sender[1],
     sendername: Sender[0],
-    receiverId: Reciver[1],
+    receiverId: Reciever[1],
     istyping: true,
   };
   Socket.send(JSON.stringify(data));
@@ -708,7 +708,8 @@ async function displayMessages(page) {
 
 function showNotification(senderName, message, id) {
   // Play notification sound
-  const audio = new Audio("static/sounds/notification.mp3");
+  const audio = new Audio("static/audios/notification.mp3");
+  console.log("should play");
   audio.play();
 
   // Create the notification element

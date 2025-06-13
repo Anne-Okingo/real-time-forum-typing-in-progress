@@ -1,5 +1,5 @@
 import { getUserData } from "../states.js";
-import { allposts } from "../templates.js";
+import { allposts } from "../uitemplates.js";
 
 function getFilteredPosts(posts, filterType) {
   const loggedInUser = getUserData().username;

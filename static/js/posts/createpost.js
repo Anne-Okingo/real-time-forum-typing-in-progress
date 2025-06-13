@@ -1,5 +1,5 @@
 import { Categories, Posts } from "../states.js";
-import { createpost, allposts } from "../templates.js";
+import { createpost, allposts } from "../uitemplates.js";
 
 
 
