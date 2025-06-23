@@ -1,6 +1,6 @@
-# Real-Time Forum Application (SPA)
+# Real-Time Forum-Typing in Progress Application (SPA)
 
-Welcome to the upgraded version of the classic forum! This project is a fully functional single-page web application (SPA) built with **Golang**, **JavaScript**, **SQLite**, **HTML**, and **CSS** — with **no frontend frameworks**. It includes real-time features like **private messaging**, **WebSocket communication**, and dynamic content updates without full-page reloads.
+Welcome to the upgraded version of the classic forum! This project is a fully functional single-page web application (SPA) built with **Golang**, **JavaScript**, **SQLite**, **HTML**, and **CSS** — with **no frontend frameworks**. It includes real-time features like **private messaging**, **WebSocket communication**, dynamic content updates without full-page reloads and a real-time typing in progress indicator.
 
 ---
 
@@ -68,8 +68,17 @@ Real-time, WebSocket-powered chat system with:
     - Timestamp
     - Sender’s nickname
 
+- **Typing indicators (new)**:
+
+  - Shows animated dots (...)  with the word typing when recipient is typing
+
+  - Displays the typing user's name
+
+  - Automatically hides when typing stops or message is sent
+
 - **Real-time updates**:
   - New messages appear instantly without page refresh
+  - Typing status syncs via WebSockets
 
 ---
 
