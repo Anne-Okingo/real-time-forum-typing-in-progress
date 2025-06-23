@@ -110,8 +110,8 @@ You may only use:
 
 ```bash
 # Clone the repository
-git clone https://learn.zone01kisumu.ke/git/coketch/real-time-forum.git
-cd real_time_forum
+git clone https://learn.zone01kisumu.ke/git/coketch/real-time-forum-typing-in-progress.git
+cd real_time_forum-typing-in-progress
 
 # Start the Go backend server 
 go run ./backend
